@@ -3,5 +3,9 @@
 *.jar
 out/
 build/
+target/
 .idea/
 *.iml
+
+# Configuración local de conexión (se versiona config.properties.example)
+/config.properties
