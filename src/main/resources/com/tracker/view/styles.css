@@ -1,0 +1,145 @@
+.root {
+    -color-primario: #1E3A5F;
+    -color-primario-hover: #2B5182;
+    -color-secundario: #2E86DE;
+    -color-fondo: #F4F6FA;
+    -color-superficie: #FFFFFF;
+    -color-borde: #D5DBE5;
+    -color-texto: #1F2933;
+    -color-texto-suave: #5F6B7A;
+
+    -color-pendiente: #B7791F;
+    -color-entrevista: #2E86DE;
+    -color-rechazado: #C53030;
+    -color-aceptado: #2F855A;
+
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: -color-fondo;
+    -fx-text-fill: -color-texto;
+}
+
+.cabecera {
+    -fx-background-color: -color-primario;
+}
+
+.logo {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo-cabecera {
+    -fx-text-fill: #C9D6E8;
+    -fx-font-size: 12px;
+}
+
+.boton-nav {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 8 16 8 16;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.boton-nav:hover,
+.boton-nav:focused {
+    -fx-background-color: -color-primario-hover;
+}
+
+.boton-nav.nav-activo {
+    -fx-background-color: -color-secundario;
+}
+
+.contenido {
+    -fx-padding: 20 24 20 24;
+}
+
+.titulo-pantalla {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario;
+}
+
+.titulo-seccion {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario;
+}
+
+.texto-secundario {
+    -fx-text-fill: -color-texto-suave;
+}
+
+.etiqueta-campo {
+    -fx-text-fill: -color-texto-suave;
+    -fx-font-weight: bold;
+}
+
+.mensaje-error {
+    -fx-text-fill: -color-rechazado;
+    -fx-font-weight: bold;
+}
+
+.button {
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.boton-primario {
+    -fx-background-color: -color-secundario;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-primario:hover {
+    -fx-background-color: -color-primario-hover;
+}
+
+.boton-peligro {
+    -fx-background-color: -color-rechazado;
+    -fx-text-fill: white;
+}
+
+.boton-peligro:hover {
+    -fx-background-color: derive(-color-rechazado, -15%);
+}
+
+.tarjeta {
+    -fx-background-color: -color-superficie;
+    -fx-background-radius: 8;
+    -fx-border-color: -color-borde;
+    -fx-border-radius: 8;
+    -fx-padding: 16;
+}
+
+.table-view {
+    -fx-background-color: -color-superficie;
+    -fx-border-color: -color-borde;
+}
+
+.table-view .column-header {
+    -fx-background-color: #E8EDF5;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: -color-secundario;
+}
+
+.estado-pendiente {
+    -fx-text-fill: -color-pendiente;
+}
+
+.estado-entrevista {
+    -fx-text-fill: -color-entrevista;
+}
+
+.estado-rechazado {
+    -fx-text-fill: -color-rechazado;
+}
+
+.estado-aceptado {
+    -fx-text-fill: -color-aceptado;
+}

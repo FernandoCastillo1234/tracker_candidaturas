@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tracker.controller.MainController">
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="cabecera">
+            <padding>
+                <Insets bottom="12.0" left="24.0" right="24.0" top="12.0"/>
+            </padding>
+            <VBox spacing="2.0">
+                <Label styleClass="logo" text="Tracker de Candidaturas"/>
+                <Label styleClass="subtitulo-cabecera" text="Seguimiento de tu búsqueda de empleo"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="btnOfertas" mnemonicParsing="true" onAction="#mostrarOfertas"
+                    styleClass="boton-nav" text="_Ofertas"/>
+            <Button fx:id="btnEmpresas" mnemonicParsing="true" onAction="#mostrarEmpresas"
+                    styleClass="boton-nav" text="_Empresas"/>
+        </HBox>
+    </top>
+    <center>
+        <StackPane fx:id="contenido" styleClass="contenido">
+            <Label styleClass="texto-secundario" text="Selecciona una sección en la cabecera"/>
+        </StackPane>
+    </center>
+</BorderPane>
