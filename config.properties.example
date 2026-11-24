@@ -1,0 +1,4 @@
+db.url=jdbc:mysql://localhost:3306/tracker_candidaturas?createDatabaseIfNotExist=true&serverTimezone=Europe/Madrid
+db.user=root
+db.password=tu_contraseña
+db.initSchema=true
