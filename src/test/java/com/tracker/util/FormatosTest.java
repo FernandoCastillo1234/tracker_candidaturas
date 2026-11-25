@@ -1,0 +1,36 @@
+package com.tracker.util;
+
+import org.junit.jupiter.api.Test;
+
+import java.time.LocalDate;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+/**
+ * Pruebas de los formatos de presentación y de la lectura de importes.
+ */
+class FormatosTest {
+
+    @Test
+    void leeImportesEnDistintosFormatos() {
+        assertEquals(24000.0, Formatos.numero("24000"));
+        assertEquals(24000.0, Formatos.numero("24.000"));
+        assertEquals(24000.5, Formatos.numero("24000,50"));
+        assertEquals(24000.5, Formatos.numero("24.000,50 €"));
+        assertEquals(1500.75, Formatos.numero("1500.75"));
+        assertNull(Formatos.numero("  "));
+    }
+
+    @Test
+    void rechazaImportesNoNumericos() {
+        assertThrows(NumberFormatException.class, () -> Formatos.numero("veinte mil"));
+    }
+
+    @Test
+    void formateaFechasComoEnElCsv() {
+        assertEquals("05/09/2026", Formatos.fecha(LocalDate.of(2026, 9, 5)));
+        assertEquals("", Formatos.fecha(null));
+    }
+}
