@@ -30,10 +30,6 @@ import java.net.URISyntaxException;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Detalle de una candidatura (HU-11): datos completos, empresa asociada y
- * panel expandible con la gestión de sus entrevistas.
- */
 public class OfertaDetalleController {
 
     private static final List<String> CLASES_ESTADO =
@@ -112,11 +108,6 @@ public class OfertaDetalleController {
         });
     }
 
-    /**
-     * Carga la candidatura indicada con su empresa y sus entrevistas.
-     *
-     * @param idOferta identificador de la candidatura
-     */
     public void cargar(int idOferta) {
         try {
             oferta = Servicios.ofertas().buscarPorId(idOferta).orElse(null);

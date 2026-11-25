@@ -15,9 +15,6 @@ import javafx.stage.Stage;
 
 import java.time.LocalDate;
 
-/**
- * Formulario modal de alta y edición de empresas.
- */
 public class EmpresaFormController {
 
     private static final String[] SECTORES = {
@@ -49,11 +46,6 @@ public class EmpresaFormController {
         CamposFormulario.limpiarAlEditar(txtNombre, txtWeb, dpFechaRegistro);
     }
 
-    /**
-     * Prepara el formulario para editar una empresa o, si es {@code null}, para crear una nueva.
-     *
-     * @param empresa empresa a editar o {@code null}
-     */
     public void setEmpresa(Empresa empresa) {
         this.empresa = empresa;
         if (empresa != null) {
@@ -65,9 +57,6 @@ public class EmpresaFormController {
         }
     }
 
-    /**
-     * @return {@code true} si el usuario guardó los cambios
-     */
     public boolean isGuardado() {
         return guardado;
     }

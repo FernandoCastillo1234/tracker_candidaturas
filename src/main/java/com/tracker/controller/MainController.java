@@ -5,10 +5,6 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.layout.StackPane;
 
-/**
- * Controlador de la ventana principal: gestiona la cabecera de navegación y
- * carga cada sección en la zona central.
- */
 public class MainController {
 
     private static final String CLASE_ACTIVA = "nav-activo";

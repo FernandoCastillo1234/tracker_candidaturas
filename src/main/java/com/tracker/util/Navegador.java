@@ -11,10 +11,6 @@ import java.io.IOException;
 import java.net.URL;
 import java.util.function.Consumer;
 
-/**
- * Centraliza la navegación entre pantallas: carga los FXML con {@link FXMLLoader}
- * y los muestra en la zona central de la ventana principal o en un diálogo modal.
- */
 public final class Navegador {
 
     private static final String CARPETA_VISTAS = "/com/tracker/view/";
@@ -25,35 +21,14 @@ public final class Navegador {
     private Navegador() {
     }
 
-    /**
-     * Registra el panel donde se cargarán las pantallas.
-     *
-     * @param panel zona central de la ventana principal
-     */
     public static void setContenedor(StackPane panel) {
         contenedor = panel;
     }
 
-    /**
-     * Muestra una pantalla en la zona central.
-     *
-     * @param fxml nombre del archivo FXML (por ejemplo {@code ofertas.fxml})
-     * @param <T>  tipo del controlador
-     * @return el controlador de la pantalla o {@code null} si no se pudo cargar
-     */
     public static <T> T mostrar(String fxml) {
         return mostrar(fxml, controlador -> { });
     }
 
-    /**
-     * Muestra una pantalla en la zona central permitiendo preparar su controlador
-     * (por ejemplo, pasarle la oferta a mostrar) antes de hacerla visible.
-     *
-     * @param fxml     nombre del archivo FXML
-     * @param preparar acción que recibe el controlador recién creado
-     * @param <T>      tipo del controlador
-     * @return el controlador de la pantalla o {@code null} si no se pudo cargar
-     */
     public static <T> T mostrar(String fxml, Consumer<T> preparar) {
         try {
             FXMLLoader loader = cargador(fxml);
@@ -68,15 +43,6 @@ public final class Navegador {
         }
     }
 
-    /**
-     * Abre un FXML en una ventana modal y espera a que se cierre.
-     *
-     * @param fxml     nombre del archivo FXML
-     * @param titulo   título de la ventana
-     * @param preparar acción que recibe el controlador antes de mostrar el diálogo
-     * @param <T>      tipo del controlador
-     * @return el controlador del diálogo (ya cerrado) o {@code null} si no se pudo cargar
-     */
     public static <T> T abrirDialogo(String fxml, String titulo, Consumer<T> preparar) {
         try {
             FXMLLoader loader = cargador(fxml);
@@ -103,9 +69,6 @@ public final class Navegador {
         }
     }
 
-    /**
-     * @return URL externa de la hoja de estilos común
-     */
     public static String hojaEstilos() {
         return Navegador.class.getResource(HOJA_ESTILOS).toExternalForm();
     }

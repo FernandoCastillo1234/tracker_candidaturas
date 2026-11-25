@@ -8,9 +8,6 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
-/**
- * Pruebas de los formatos de presentación y de la lectura de importes.
- */
 class FormatosTest {
 
     @Test
@@ -26,6 +23,13 @@ class FormatosTest {
     @Test
     void rechazaImportesNoNumericos() {
         assertThrows(NumberFormatException.class, () -> Formatos.numero("veinte mil"));
+    }
+
+    @Test
+    void muestraLosDecimalesDelSalarioSoloSiLosTiene() {
+        assertEquals("24.000 €", Formatos.salario(24000.0).replace(' ', ' '));
+        assertEquals("1.500,75 €", Formatos.salario(1500.75).replace(' ', ' '));
+        assertEquals("—", Formatos.salario(null));
     }
 
     @Test

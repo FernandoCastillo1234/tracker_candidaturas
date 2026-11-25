@@ -8,10 +8,6 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.UUID;
 
-/**
- * Base de las pruebas de integración: cada prueba trabaja con una base de datos
- * H2 en memoria nueva, en modo compatible con MySQL y creada con schema.sql.
- */
 abstract class BaseDatosPrueba {
 
     protected ProveedorConexion proveedor;

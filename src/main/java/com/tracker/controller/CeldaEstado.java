@@ -3,12 +3,6 @@ package com.tracker.controller;
 import com.tracker.model.EstadoOferta;
 import javafx.scene.control.cell.ComboBoxTableCell;
 
-/**
- * Celda de la columna de estado: muestra cada estado con su color del Manual
- * de estilo y permite cambiarlo con un desplegable al editarla.
- *
- * @param <S> tipo de la fila
- */
 class CeldaEstado<S> extends ComboBoxTableCell<S, EstadoOferta> {
 
     CeldaEstado() {

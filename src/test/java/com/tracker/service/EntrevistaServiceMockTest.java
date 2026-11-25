@@ -26,9 +26,6 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
-/**
- * Pruebas unitarias de {@link EntrevistaService} simulando los DAOs y la conexión con Mockito.
- */
 @ExtendWith(MockitoExtension.class)
 class EntrevistaServiceMockTest {
 

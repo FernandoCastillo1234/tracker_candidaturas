@@ -16,9 +16,6 @@ import javafx.stage.Stage;
 
 import java.time.LocalDate;
 
-/**
- * Formulario modal de alta y edición de entrevistas de una candidatura.
- */
 public class EntrevistaFormController {
 
     @FXML
@@ -49,10 +46,6 @@ public class EntrevistaFormController {
         CamposFormulario.limpiarAlEditar(dpFecha, cmbTipo, cmbResultado);
     }
 
-    /**
-     * @param oferta     candidatura a la que pertenece la entrevista
-     * @param entrevista entrevista a editar o {@code null} para crear una nueva
-     */
     public void setDatos(Oferta oferta, Entrevista entrevista) {
         this.oferta = oferta;
         this.entrevista = entrevista;
@@ -69,9 +62,6 @@ public class EntrevistaFormController {
         }
     }
 
-    /**
-     * @return {@code true} si el usuario guardó los cambios
-     */
     public boolean isGuardado() {
         return guardado;
     }

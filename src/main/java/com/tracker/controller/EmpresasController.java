@@ -25,10 +25,6 @@ import javafx.scene.input.MouseButton;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Pantalla de gestión de empresas (HU-10): tabla de empresas, búsqueda,
- * alta/edición/borrado y tabla con las ofertas de la empresa seleccionada.
- */
 public class EmpresasController {
 
     @FXML

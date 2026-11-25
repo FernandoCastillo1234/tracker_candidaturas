@@ -7,18 +7,11 @@ import javafx.util.Callback;
 
 import java.time.LocalDate;
 
-/**
- * Fábricas de celdas reutilizables para dar formato a las columnas de las tablas.
- */
 final class ColumnasTabla {
 
     private ColumnasTabla() {
     }
 
-    /**
-     * @param <S> tipo de la fila
-     * @return fábrica que muestra fechas como dd/MM/yyyy
-     */
     static <S> Callback<TableColumn<S, LocalDate>, TableCell<S, LocalDate>> fecha() {
         return columna -> new TableCell<>() {
             @Override
@@ -29,10 +22,6 @@ final class ColumnasTabla {
         };
     }
 
-    /**
-     * @param <S> tipo de la fila
-     * @return fábrica que muestra salarios en euros, alineados a la derecha
-     */
     static <S> Callback<TableColumn<S, Double>, TableCell<S, Double>> salario() {
         return columna -> new TableCell<>() {
             @Override

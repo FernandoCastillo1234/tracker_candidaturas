@@ -15,11 +15,6 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.SQLException;
 
-/**
- * Punto de entrada de la aplicación JavaFX. Carga la ventana principal
- * ({@code main.fxml}) y aplica la hoja de estilos del Manual de estilo.
- * Antes de mostrarla comprueba la conexión con la base de datos.
- */
 public class MainApp extends Application {
 
     @Override
@@ -42,11 +37,6 @@ public class MainApp extends Application {
         stage.show();
     }
 
-    /**
-     * Lee la configuración, crea las tablas si hace falta e inicializa los servicios.
-     *
-     * @return {@code true} si la base de datos está disponible
-     */
     private boolean conectarBaseDatos() {
         try {
             ConexionBD conexion = new ConexionBD();
@@ -62,9 +52,6 @@ public class MainApp extends Application {
         }
     }
 
-    /**
-     * @param args argumentos de la línea de comandos (no se usan)
-     */
     public static void main(String[] args) {
         launch(args);
     }
