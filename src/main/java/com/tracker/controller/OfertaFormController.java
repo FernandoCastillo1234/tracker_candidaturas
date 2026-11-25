@@ -17,11 +17,9 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 
-/**
- * Formulario modal de alta y edición de candidaturas.
- */
 public class OfertaFormController {
 
     @FXML
@@ -64,11 +62,6 @@ public class OfertaFormController {
         }
     }
 
-    /**
-     * Prepara el formulario para editar una candidatura o, si es {@code null}, para crear una nueva.
-     *
-     * @param oferta candidatura a editar o {@code null}
-     */
     public void setOferta(Oferta oferta) {
         this.oferta = oferta;
         if (oferta == null) {
@@ -81,15 +74,13 @@ public class OfertaFormController {
                 .findFirst().orElse(null));
         cmbEstado.setValue(oferta.getEstado());
         dpFecha.setValue(oferta.getFechaPostulacion());
-        txtSalario.setText(oferta.getSalario() == null ? "" : String.valueOf(oferta.getSalario().longValue()));
+        txtSalario.setText(oferta.getSalario() == null ? ""
+                : BigDecimal.valueOf(oferta.getSalario()).stripTrailingZeros().toPlainString().replace('.', ','));
         txtEnlace.setText(oferta.getEnlace());
         txtDescripcion.setText(oferta.getDescripcion());
         txtNotas.setText(oferta.getNotas());
     }
 
-    /**
-     * @return {@code true} si el usuario guardó los cambios
-     */
     public boolean isGuardado() {
         return guardado;
     }

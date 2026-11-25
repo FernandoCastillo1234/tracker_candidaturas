@@ -18,10 +18,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Acceso JDBC a la tabla OFERTA. Las consultas hacen JOIN con EMPRESA para
- * devolver cada oferta con su empresa asociada.
- */
 public class OfertaDAO {
 
     private static final String SELECT_BASE = """
@@ -34,14 +30,6 @@ public class OfertaDAO {
             INNER JOIN empresa e ON e.id = o.id_empresa
             """;
 
-    /**
-     * Busca ofertas aplicando dinámicamente los criterios no nulos del filtro.
-     *
-     * @param con    conexión abierta
-     * @param filtro criterios de búsqueda (puede estar vacío para listar todas)
-     * @return ofertas coincidentes, de la más reciente a la más antigua
-     * @throws SQLException si falla la consulta
-     */
     public List<Oferta> buscar(Connection con, FiltroOferta filtro) throws SQLException {
         StringBuilder sql = new StringBuilder(SELECT_BASE).append(" WHERE 1 = 1");
         List<Object> parametros = new ArrayList<>();
@@ -90,12 +78,6 @@ public class OfertaDAO {
         }
     }
 
-    /**
-     * @param con conexión abierta
-     * @param id  identificador
-     * @return la oferta con su empresa, si existe
-     * @throws SQLException si falla la consulta
-     */
     public Optional<Oferta> buscarPorId(Connection con, int id) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement(SELECT_BASE + " WHERE o.id = ?")) {
             ps.setInt(1, id);
@@ -105,17 +87,6 @@ public class OfertaDAO {
         }
     }
 
-    /**
-     * Comprueba si ya existe una oferta igual (mismo título, empresa y fecha).
-     * Se usa para no duplicar registros al importar el CSV varias veces.
-     *
-     * @param con       conexión abierta
-     * @param titulo    título de la oferta
-     * @param idEmpresa empresa
-     * @param fecha     fecha de postulación
-     * @return {@code true} si ya existe
-     * @throws SQLException si falla la consulta
-     */
     public boolean existe(Connection con, String titulo, int idEmpresa, LocalDate fecha) throws SQLException {
         String sql = "SELECT 1 FROM oferta WHERE titulo = ? AND id_empresa = ? AND fechaPostulacion = ?";
         try (PreparedStatement ps = con.prepareStatement(sql)) {
@@ -128,13 +99,6 @@ public class OfertaDAO {
         }
     }
 
-    /**
-     * Inserta la oferta y le asigna el id generado.
-     *
-     * @param con    conexión abierta
-     * @param oferta oferta a insertar (debe tener empresa con id)
-     * @throws SQLException si falla la inserción
-     */
     public void insertar(Connection con, Oferta oferta) throws SQLException {
         String sql = """
                 INSERT INTO oferta (id_empresa, titulo, descripcion, estado, fechaPostulacion, enlace, salario, notas)
@@ -151,12 +115,6 @@ public class OfertaDAO {
         }
     }
 
-    /**
-     * @param con    conexión abierta
-     * @param oferta oferta con los datos nuevos
-     * @return {@code true} si se actualizó
-     * @throws SQLException si falla la actualización
-     */
     public boolean actualizar(Connection con, Oferta oferta) throws SQLException {
         String sql = """
                 UPDATE oferta SET id_empresa = ?, titulo = ?, descripcion = ?, estado = ?,
@@ -170,15 +128,6 @@ public class OfertaDAO {
         }
     }
 
-    /**
-     * Cambia solo el estado de una candidatura.
-     *
-     * @param con    conexión abierta
-     * @param id     identificador de la oferta
-     * @param estado nuevo estado
-     * @return {@code true} si se actualizó
-     * @throws SQLException si falla la actualización
-     */
     public boolean actualizarEstado(Connection con, int id, EstadoOferta estado) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("UPDATE oferta SET estado = ? WHERE id = ?")) {
             ps.setString(1, estado.getValor());
@@ -187,12 +136,6 @@ public class OfertaDAO {
         }
     }
 
-    /**
-     * @param con conexión abierta
-     * @param id  identificador
-     * @return {@code true} si se borró
-     * @throws SQLException si falla el borrado
-     */
     public boolean borrar(Connection con, int id) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("DELETE FROM oferta WHERE id = ?")) {
             ps.setInt(1, id);
@@ -200,14 +143,6 @@ public class OfertaDAO {
         }
     }
 
-    /**
-     * Borra todas las ofertas de una empresa.
-     *
-     * @param con       conexión abierta
-     * @param idEmpresa empresa
-     * @return número de ofertas borradas
-     * @throws SQLException si falla el borrado
-     */
     public int borrarPorEmpresa(Connection con, int idEmpresa) throws SQLException {
         try (PreparedStatement ps = con.prepareStatement("DELETE FROM oferta WHERE id_empresa = ?")) {
             ps.setInt(1, idEmpresa);

@@ -9,9 +9,6 @@ import com.tracker.model.Oferta;
 import java.util.ArrayList;
 import java.util.List;
 
-/**
- * Lógica de negocio de las entrevistas de cada oferta.
- */
 public class EntrevistaService {
 
     private final GestorTransacciones tx;
@@ -24,21 +21,10 @@ public class EntrevistaService {
         this.ofertaDAO = ofertaDAO;
     }
 
-    /**
-     * @param idOferta oferta
-     * @return entrevistas de la oferta ordenadas por fecha
-     */
     public List<Entrevista> listarPorOferta(int idOferta) {
         return tx.consultar(con -> entrevistaDAO.listarPorOferta(con, idOferta));
     }
 
-    /**
-     * Valida y guarda la entrevista. Si es nueva y la oferta seguía en estado
-     * {@code pendiente}, la oferta pasa a {@code entrevista} en la misma transacción.
-     *
-     * @param entrevista entrevista a guardar
-     * @throws ValidacionException si los datos no son válidos o la oferta no existe
-     */
     public void guardar(Entrevista entrevista) {
         validar(entrevista);
         tx.enTransaccion(con -> {
@@ -56,9 +42,6 @@ public class EntrevistaService {
         });
     }
 
-    /**
-     * @param id entrevista a borrar
-     */
     public void borrar(int id) {
         tx.enTransaccion(con -> {
             if (!entrevistaDAO.borrar(con, id)) {
@@ -68,12 +51,6 @@ public class EntrevistaService {
         });
     }
 
-    /**
-     * Comprueba los campos de la entrevista.
-     *
-     * @param entrevista entrevista a validar
-     * @throws ValidacionException con todos los errores encontrados
-     */
     static void validar(Entrevista entrevista) {
         List<String> errores = new ArrayList<>();
         if (entrevista.getIdOferta() == 0) {

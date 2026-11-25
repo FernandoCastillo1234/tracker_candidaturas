@@ -33,10 +33,6 @@ import java.io.File;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Pantalla principal de candidaturas (HU-09, HU-12, HU-13): tabla ordenable,
- * filtros combinables, cambio de estado desde la propia tabla e importación del CSV.
- */
 public class OfertasController {
 
     @FXML

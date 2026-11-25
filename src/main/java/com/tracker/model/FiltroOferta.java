@@ -2,10 +2,6 @@ package com.tracker.model;
 
 import java.time.LocalDate;
 
-/**
- * Criterios de búsqueda de ofertas. Todos son opcionales y se combinan con AND,
- * por lo que permite cualquier combinación (empresa + estado + salario, fecha + empresa, etc.).
- */
 public class FiltroOferta {
 
     private String texto;
@@ -16,9 +12,6 @@ public class FiltroOferta {
     private LocalDate fechaDesde;
     private LocalDate fechaHasta;
 
-    /**
-     * @return texto a buscar en el título (o {@code null})
-     */
     public String getTexto() {
         return texto;
     }

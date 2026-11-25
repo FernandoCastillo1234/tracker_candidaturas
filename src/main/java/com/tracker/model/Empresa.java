@@ -3,9 +3,6 @@ package com.tracker.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * Empresa a la que se envían candidaturas.
- */
 public class Empresa {
 
     private int id;
@@ -66,9 +63,6 @@ public class Empresa {
         this.fechaRegistro = fechaRegistro;
     }
 
-    /**
-     * @return número de ofertas asociadas (solo informativo, calculado en las consultas)
-     */
     public int getNumOfertas() {
         return numOfertas;
     }

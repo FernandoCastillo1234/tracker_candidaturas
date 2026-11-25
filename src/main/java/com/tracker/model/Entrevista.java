@@ -3,15 +3,10 @@ package com.tracker.model;
 import java.time.LocalDate;
 import java.util.List;
 
-/**
- * Entrevista asociada a una oferta.
- */
 public class Entrevista {
 
-    /** Tipos de entrevista admitidos. */
     public static final List<String> TIPOS = List.of("telefónica", "técnica", "presencial", "online");
 
-    /** Resultados de entrevista admitidos. */
     public static final List<String> RESULTADOS = List.of("pendiente", "positivo", "negativo");
 
     private int id;

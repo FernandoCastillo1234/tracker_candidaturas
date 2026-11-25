@@ -3,9 +3,6 @@ package com.tracker.model;
 import java.time.LocalDate;
 import java.util.Objects;
 
-/**
- * Candidatura a una oferta de empleo.
- */
 public class Oferta {
 
     private int id;
@@ -38,9 +35,6 @@ public class Oferta {
         this.empresa = empresa;
     }
 
-    /**
-     * @return nombre de la empresa o cadena vacía si no tiene
-     */
     public String getNombreEmpresa() {
         return empresa == null ? "" : empresa.getNombre();
     }
@@ -85,9 +79,6 @@ public class Oferta {
         this.enlace = enlace;
     }
 
-    /**
-     * @return salario ofrecido o {@code null} si no se conoce
-     */
     public Double getSalario() {
         return salario;
     }
@@ -104,9 +95,6 @@ public class Oferta {
         this.notas = notas;
     }
 
-    /**
-     * @return número de entrevistas registradas (calculado en las consultas)
-     */
     public int getNumEntrevistas() {
         return numEntrevistas;
     }

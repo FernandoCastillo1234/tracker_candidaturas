@@ -5,10 +5,6 @@ import com.tracker.dao.EntrevistaDAO;
 import com.tracker.dao.OfertaDAO;
 import com.tracker.db.ProveedorConexion;
 
-/**
- * Punto único de acceso a los servicios desde los controladores. Se inicializa
- * una vez al arrancar la aplicación con el proveedor de conexiones configurado.
- */
 public final class Servicios {
 
     private static EmpresaService empresas;
@@ -18,11 +14,6 @@ public final class Servicios {
     private Servicios() {
     }
 
-    /**
-     * Crea los servicios compartiendo DAOs y gestor de transacciones.
-     *
-     * @param proveedor origen de las conexiones
-     */
     public static void inicializar(ProveedorConexion proveedor) {
         GestorTransacciones tx = new GestorTransacciones(proveedor);
         EmpresaDAO empresaDAO = new EmpresaDAO();

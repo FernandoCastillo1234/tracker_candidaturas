@@ -19,10 +19,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * Lógica de negocio de las candidaturas: búsqueda con filtros, CRUD, cambio de
- * estado e importación del CSV inicial.
- */
 public class OfertaService {
 
     private static final DateTimeFormatter FORMATO_CSV = DateTimeFormatter.ofPattern("dd/MM/yyyy");
@@ -41,11 +37,6 @@ public class OfertaService {
         this.entrevistaDAO = entrevistaDAO;
     }
 
-    /**
-     * @param filtro criterios combinables (todos opcionales)
-     * @return ofertas que cumplen todos los criterios
-     * @throws ValidacionException si los rangos de salario o fechas son incoherentes
-     */
     public List<Oferta> buscar(FiltroOferta filtro) {
         List<String> errores = new ArrayList<>();
         if (filtro.getSalarioMin() != null && filtro.getSalarioMax() != null
@@ -62,20 +53,10 @@ public class OfertaService {
         return tx.consultar(con -> ofertaDAO.buscar(con, filtro));
     }
 
-    /**
-     * @param id identificador
-     * @return la oferta con su empresa, si existe
-     */
     public Optional<Oferta> buscarPorId(int id) {
         return tx.consultar(con -> ofertaDAO.buscarPorId(con, id));
     }
 
-    /**
-     * Valida y guarda la oferta (alta si no tiene id, modificación si lo tiene).
-     *
-     * @param oferta oferta a guardar
-     * @throws ValidacionException si algún campo no es válido
-     */
     public void guardar(Oferta oferta) {
         validar(oferta);
         tx.enTransaccion(con -> {
@@ -91,13 +72,6 @@ public class OfertaService {
         });
     }
 
-    /**
-     * Cambia el estado de una candidatura.
-     *
-     * @param id     oferta
-     * @param estado nuevo estado
-     * @throws ValidacionException si la oferta no existe
-     */
     public void cambiarEstado(int id, EstadoOferta estado) {
         if (estado == null) {
             throw new ValidacionException("Debes elegir un estado");
@@ -110,12 +84,6 @@ public class OfertaService {
         });
     }
 
-    /**
-     * Borra la oferta y sus entrevistas en una única transacción.
-     *
-     * @param id oferta
-     * @return número de entrevistas borradas
-     */
     public int borrar(int id) {
         return tx.enTransaccion(con -> {
             int entrevistas = entrevistaDAO.borrarPorOferta(con, id);
@@ -126,18 +94,6 @@ public class OfertaService {
         });
     }
 
-    /**
-     * Importa candidaturas desde un CSV con el formato de la v1.0
-     * ({@code id;titulo;empresa;estado;fechaPostulacion;enlace;notas}).
-     * <p>
-     * Las empresas que no existen se crean y las ofertas ya importadas (mismo
-     * título, empresa y fecha) se omiten. Todo se hace en una transacción: si
-     * falla la base de datos no se guarda nada a medias.
-     *
-     * @param archivo ruta del CSV
-     * @return resumen de la importación
-     * @throws ValidacionException si el archivo no se puede leer
-     */
     public ResultadoImportacion importarCsv(Path archivo) {
         List<String> lineas;
         try {
@@ -202,12 +158,6 @@ public class OfertaService {
         return oferta;
     }
 
-    /**
-     * Comprueba los campos de la oferta.
-     *
-     * @param oferta oferta a validar
-     * @throws ValidacionException con todos los errores encontrados
-     */
     static void validar(Oferta oferta) {
         List<String> errores = new ArrayList<>();
         if (Validaciones.estaVacio(oferta.getTitulo())) {
