@@ -143,3 +143,20 @@
 .estado-aceptado {
     -fx-text-fill: -color-aceptado;
 }
+
+.etiqueta-estado {
+    -fx-font-weight: bold;
+    -fx-padding: 3 10 3 10;
+    -fx-background-radius: 12;
+    -fx-background-color: #E8EDF5;
+}
+
+.panel-detalle,
+.panel-detalle > .viewport {
+    -fx-background-color: transparent;
+}
+
+.titled-pane > .title {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}

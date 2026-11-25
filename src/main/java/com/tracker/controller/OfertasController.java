@@ -21,9 +21,11 @@ import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.ComboBoxTableCell;
+import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 
 import java.io.File;
@@ -54,6 +56,8 @@ public class OfertasController {
     private DatePicker dpHasta;
     @FXML
     private Label lblErrorFiltro;
+    @FXML
+    private Button btnDetalle;
     @FXML
     private Button btnEditar;
     @FXML
@@ -89,7 +93,18 @@ public class OfertasController {
         colEntrevistas.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getNumEntrevistas()));
 
         cmbEstado.getItems().setAll(EstadoOferta.values());
+        btnDetalle.disableProperty().bind(tablaOfertas.getSelectionModel().selectedItemProperty().isNull());
         btnEditar.disableProperty().bind(tablaOfertas.getSelectionModel().selectedItemProperty().isNull());
+        tablaOfertas.setRowFactory(tabla -> {
+            TableRow<Oferta> fila = new TableRow<>();
+            fila.setOnMouseClicked(evento -> {
+                if (evento.getButton() == MouseButton.PRIMARY && evento.getClickCount() == 2
+                        && !fila.isEmpty() && tablaOfertas.getEditingCell() == null) {
+                    verDetalle();
+                }
+            });
+            return fila;
+        });
         btnEliminar.disableProperty().bind(tablaOfertas.getSelectionModel().selectedItemProperty().isNull());
 
         cargarEmpresas();
@@ -120,6 +135,15 @@ public class OfertasController {
         dpDesde.setValue(null);
         dpHasta.setValue(null);
         buscar();
+    }
+
+    @FXML
+    private void verDetalle() {
+        Oferta seleccionada = tablaOfertas.getSelectionModel().getSelectedItem();
+        if (seleccionada != null) {
+            Navegador.mostrar("oferta-detalle.fxml",
+                    (OfertaDetalleController c) -> c.cargar(seleccionada.getId()));
+        }
     }
 
     @FXML

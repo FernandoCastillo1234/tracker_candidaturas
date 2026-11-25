@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" styleClass="panel-detalle" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tracker.controller.OfertaDetalleController">
+    <VBox spacing="14.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Button onAction="#volver" text="← Volver al listado"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button onAction="#editarOferta" styleClass="boton-primario" text="Editar candidatura"/>
+        </HBox>
+
+        <VBox spacing="4.0">
+            <Label fx:id="lblTitulo" styleClass="titulo-pantalla" wrapText="true"/>
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label fx:id="lblEstado" styleClass="etiqueta-estado"/>
+                <Label fx:id="lblResumen" styleClass="texto-secundario"/>
+            </HBox>
+        </VBox>
+
+        <HBox spacing="14.0">
+            <VBox spacing="10.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <Label styleClass="titulo-seccion" text="Datos de la candidatura"/>
+                <GridPane hgap="12.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="140.0"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label styleClass="etiqueta-campo" text="Fecha postulación" GridPane.rowIndex="0"/>
+                    <Label fx:id="lblFecha" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label styleClass="etiqueta-campo" text="Salario" GridPane.rowIndex="1"/>
+                    <Label fx:id="lblSalario" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label styleClass="etiqueta-campo" text="Enlace" GridPane.rowIndex="2"/>
+                    <Hyperlink fx:id="lnkEnlace" onAction="#abrirEnlace" GridPane.columnIndex="1"
+                               GridPane.rowIndex="2"/>
+                    <Label styleClass="etiqueta-campo" text="Descripción" GridPane.rowIndex="3"/>
+                    <Label fx:id="lblDescripcion" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    <Label styleClass="etiqueta-campo" text="Notas" GridPane.rowIndex="4"/>
+                    <Label fx:id="lblNotas" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                </GridPane>
+            </VBox>
+
+            <VBox minWidth="300.0" spacing="10.0" styleClass="tarjeta">
+                <Label styleClass="titulo-seccion" text="Empresa"/>
+                <GridPane hgap="12.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110.0"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+                    <Label styleClass="etiqueta-campo" text="Nombre" GridPane.rowIndex="0"/>
+                    <Label fx:id="lblEmpresa" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                    <Label styleClass="etiqueta-campo" text="Sector" GridPane.rowIndex="1"/>
+                    <Label fx:id="lblSector" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                    <Label styleClass="etiqueta-campo" text="Web" GridPane.rowIndex="2"/>
+                    <Hyperlink fx:id="lnkWeb" onAction="#abrirWeb" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                    <Label styleClass="etiqueta-campo" text="Registrada" GridPane.rowIndex="3"/>
+                    <Label fx:id="lblRegistro" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                </GridPane>
+            </VBox>
+        </HBox>
+
+        <TitledPane fx:id="panelEntrevistas" animated="true" expanded="true" text="Entrevistas">
+            <VBox spacing="10.0">
+                <HBox alignment="CENTER_LEFT" spacing="10.0">
+                    <Button onAction="#nuevaEntrevista" styleClass="boton-primario" text="+ Añadir entrevista"/>
+                    <Button fx:id="btnEditarEntrevista" onAction="#editarEntrevista" text="Editar"/>
+                    <Button fx:id="btnEliminarEntrevista" onAction="#eliminarEntrevista" styleClass="boton-peligro"
+                            text="Eliminar"/>
+                </HBox>
+                <TableView fx:id="tablaEntrevistas" prefHeight="220.0">
+                    <columns>
+                        <TableColumn fx:id="colFecha" prefWidth="120.0" text="Fecha"/>
+                        <TableColumn fx:id="colTipo" prefWidth="130.0" text="Tipo"/>
+                        <TableColumn fx:id="colResultado" prefWidth="120.0" text="Resultado"/>
+                        <TableColumn fx:id="colNotas" prefWidth="400.0" text="Notas"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                    </columnResizePolicy>
+                    <placeholder>
+                        <Label text="Todavía no hay entrevistas para esta candidatura"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </TitledPane>
+    </VBox>
+</ScrollPane>

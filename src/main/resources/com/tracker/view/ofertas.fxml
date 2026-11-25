@@ -39,8 +39,10 @@
     </VBox>
 
     <HBox alignment="CENTER_LEFT" spacing="10.0">
-        <Label styleClass="texto-secundario" text="Haz doble clic en el estado para cambiarlo"/>
+        <Label styleClass="texto-secundario"
+               text="Doble clic en una fila para ver el detalle · doble clic en el estado para cambiarlo"/>
         <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnDetalle" onAction="#verDetalle" text="Ver detalle"/>
         <Button fx:id="btnEditar" onAction="#editarOferta" text="Editar"/>
         <Button fx:id="btnEliminar" onAction="#eliminarOferta" styleClass="boton-peligro" text="Eliminar"/>
     </HBox>
