@@ -156,6 +156,35 @@
     -fx-background-color: transparent;
 }
 
+.campo-error,
+.campo-error:focused {
+    -fx-border-color: -color-rechazado;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 4;
+}
+
+.button:focused,
+.text-field:focused,
+.combo-box:focused,
+.date-picker:focused {
+    -fx-focus-color: -color-secundario;
+    -fx-faint-focus-color: rgba(46, 134, 222, 0.25);
+}
+
+.table-row-cell:selected .estado-pendiente,
+.table-row-cell:selected .estado-entrevista,
+.table-row-cell:selected .estado-rechazado,
+.table-row-cell:selected .estado-aceptado {
+    -fx-text-fill: white;
+}
+
+.table-cell.estado-pendiente,
+.table-cell.estado-entrevista,
+.table-cell.estado-rechazado,
+.table-cell.estado-aceptado {
+    -fx-font-weight: bold;
+}
+
 .titled-pane > .title {
     -fx-font-weight: bold;
     -fx-font-size: 14px;

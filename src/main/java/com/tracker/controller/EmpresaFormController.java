@@ -4,6 +4,8 @@ import com.tracker.db.DatosException;
 import com.tracker.model.Empresa;
 import com.tracker.service.Servicios;
 import com.tracker.service.ValidacionException;
+import com.tracker.service.Validaciones;
+import com.tracker.util.CamposFormulario;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -42,6 +44,9 @@ public class EmpresaFormController {
     private void initialize() {
         cmbSector.getItems().addAll(SECTORES);
         dpFechaRegistro.setValue(LocalDate.now());
+        CamposFormulario.limitarLongitud(txtNombre, 100);
+        CamposFormulario.limitarLongitud(txtWeb, 255);
+        CamposFormulario.limpiarAlEditar(txtNombre, txtWeb, dpFechaRegistro);
     }
 
     /**
@@ -69,6 +74,11 @@ public class EmpresaFormController {
 
     @FXML
     private void guardar() {
+        CamposFormulario.obligatorio(txtNombre);
+        CamposFormulario.obligatorio(dpFechaRegistro);
+        String web = txtWeb.getText();
+        CamposFormulario.marcarError(txtWeb, web != null && !web.isBlank() && !Validaciones.esUrl(web));
+
         Empresa datos = new Empresa(
                 empresa == null ? 0 : empresa.getId(),
                 txtNombre.getText() == null ? null : txtNombre.getText().trim(),

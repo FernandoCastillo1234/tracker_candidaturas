@@ -10,6 +10,7 @@ import com.tracker.service.ResultadoImportacion;
 import com.tracker.service.Servicios;
 import com.tracker.service.ValidacionException;
 import com.tracker.util.Alertas;
+import com.tracker.util.CamposFormulario;
 import com.tracker.util.Formatos;
 import com.tracker.util.Navegador;
 import javafx.beans.property.ReadOnlyObjectWrapper;
@@ -24,7 +25,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.cell.ComboBoxTableCell;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 
@@ -84,7 +85,7 @@ public class OfertasController {
         colTitulo.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTitulo()));
         colEmpresa.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getNombreEmpresa()));
         colEstado.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getEstado()));
-        colEstado.setCellFactory(ComboBoxTableCell.forTableColumn(EstadoOferta.values()));
+        colEstado.setCellFactory(columna -> new CeldaEstado<>());
         colEstado.setOnEditCommit(evento -> cambiarEstado(evento.getRowValue(), evento.getNewValue()));
         colFecha.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getFechaPostulacion()));
         colFecha.setCellFactory(ColumnasTabla.fecha());
@@ -105,6 +106,18 @@ public class OfertasController {
             });
             return fila;
         });
+        tablaOfertas.setOnKeyPressed(evento -> {
+            if (tablaOfertas.getEditingCell() != null) {
+                return;
+            }
+            if (evento.getCode() == KeyCode.ENTER) {
+                verDetalle();
+            } else if (evento.getCode() == KeyCode.DELETE) {
+                eliminarOferta();
+            }
+        });
+        CamposFormulario.soloImporte(txtSalarioMin);
+        CamposFormulario.soloImporte(txtSalarioMax);
         btnEliminar.disableProperty().bind(tablaOfertas.getSelectionModel().selectedItemProperty().isNull());
 
         cargarEmpresas();

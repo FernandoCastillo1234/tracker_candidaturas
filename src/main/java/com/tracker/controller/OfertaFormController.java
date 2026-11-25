@@ -6,6 +6,8 @@ import com.tracker.model.EstadoOferta;
 import com.tracker.model.Oferta;
 import com.tracker.service.Servicios;
 import com.tracker.service.ValidacionException;
+import com.tracker.service.Validaciones;
+import com.tracker.util.CamposFormulario;
 import com.tracker.util.Formatos;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -51,6 +53,10 @@ public class OfertaFormController {
         cmbEstado.getItems().setAll(EstadoOferta.values());
         cmbEstado.setValue(EstadoOferta.PENDIENTE);
         dpFecha.setValue(LocalDate.now());
+        CamposFormulario.limitarLongitud(txtTitulo, 150);
+        CamposFormulario.limitarLongitud(txtEnlace, 255);
+        CamposFormulario.soloImporte(txtSalario);
+        CamposFormulario.limpiarAlEditar(txtTitulo, cmbEmpresa, cmbEstado, dpFecha, txtSalario, txtEnlace);
         try {
             cmbEmpresa.getItems().setAll(Servicios.empresas().listar());
         } catch (DatosException e) {
@@ -90,10 +96,18 @@ public class OfertaFormController {
 
     @FXML
     private void guardar() {
+        CamposFormulario.obligatorio(txtTitulo);
+        CamposFormulario.obligatorio(cmbEmpresa);
+        CamposFormulario.obligatorio(cmbEstado);
+        CamposFormulario.obligatorio(dpFecha);
+        String enlace = txtEnlace.getText();
+        CamposFormulario.marcarError(txtEnlace, enlace != null && !enlace.isBlank() && !Validaciones.esUrl(enlace));
+
         Double salario;
         try {
             salario = Formatos.numero(txtSalario.getText());
         } catch (NumberFormatException e) {
+            CamposFormulario.marcarError(txtSalario, true);
             lblError.setText("El salario debe ser un número");
             return;
         }

@@ -6,6 +6,7 @@ import com.tracker.model.EstadoOferta;
 import com.tracker.model.Oferta;
 import com.tracker.service.Servicios;
 import com.tracker.service.ValidacionException;
+import com.tracker.util.CamposFormulario;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -45,6 +46,7 @@ public class EntrevistaFormController {
         cmbResultado.getItems().setAll(Entrevista.RESULTADOS);
         cmbResultado.setValue("pendiente");
         dpFecha.setValue(LocalDate.now());
+        CamposFormulario.limpiarAlEditar(dpFecha, cmbTipo, cmbResultado);
     }
 
     /**
@@ -76,6 +78,10 @@ public class EntrevistaFormController {
 
     @FXML
     private void guardar() {
+        CamposFormulario.obligatorio(dpFecha);
+        CamposFormulario.obligatorio(cmbTipo);
+        CamposFormulario.obligatorio(cmbResultado);
+
         Entrevista datos = new Entrevista();
         datos.setId(entrevista == null ? 0 : entrevista.getId());
         datos.setIdOferta(oferta.getId());

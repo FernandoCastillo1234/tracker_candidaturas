@@ -19,6 +19,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseButton;
 
 import java.time.LocalDate;
@@ -94,6 +95,13 @@ public class EmpresasController {
                 }
             });
             return fila;
+        });
+        tablaEmpresas.setOnKeyPressed(evento -> {
+            if (evento.getCode() == KeyCode.ENTER) {
+                editarEmpresa();
+            } else if (evento.getCode() == KeyCode.DELETE) {
+                eliminarEmpresa();
+            }
         });
 
         cargar();

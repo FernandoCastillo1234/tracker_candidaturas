@@ -20,6 +20,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TitledPane;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.MouseButton;
 
 import java.awt.Desktop;
@@ -101,6 +102,13 @@ public class OfertaDetalleController {
                 }
             });
             return fila;
+        });
+        tablaEntrevistas.setOnKeyPressed(evento -> {
+            if (evento.getCode() == KeyCode.ENTER) {
+                editarEntrevista();
+            } else if (evento.getCode() == KeyCode.DELETE) {
+                eliminarEntrevista();
+            }
         });
     }
 
