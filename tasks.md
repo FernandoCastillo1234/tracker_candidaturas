@@ -3,17 +3,21 @@
 Reparto de la v2.0 entre los dos miembros. Los commits se **alternan**: cada uno hace su commit,
 lo sube (`git push`) y el otro hace `git pull` antes de empezar el siguiente.
 
-| # | Quién | Commit | Depende de |
-|:-:|:--|:--|:-:|
-| 1 | Fernando | `chore`: pom v2 (Java 24, JavaFX, MySQL, JUnit/Mockito/H2), limpieza del repo y modelo de datos | — |
-| 2 | Pedro | `feat(ui)`: ventana principal, navegación y hoja de estilos | 1 |
-| 3 | Fernando | `feat(bd)`: `schema.sql`, `config.properties`, conexión JDBC y DAOs con JOIN y filtros | 1 |
-| 4 | Pedro | `feat(ui)`: pantalla de gestión de empresas + formulario | 2, 3 |
-| 5 | Fernando | `feat`: servicios con transacciones e importación del CSV | 3 |
-| 6 | Pedro | `feat(ui)`: detalle de oferta + panel de entrevistas + formulario de entrevista | 4, 5 |
-| 7 | Fernando | `feat(ui)`: listado de ofertas con filtros, cambio de estado y formulario de oferta | 5, 6 |
-| 8 | Pedro | `test`: pruebas JUnit 5 + Mockito + H2 de servicios y DAOs | 7 |
-| 9 | Fernando | `docs`: README v2, AGENTS.md y tag `v2.0` | 8 |
+| # | Quién | Commit | Depende de | Hecho |
+|:-:|:--|:--|:-:|:-:|
+| 1 | Fernando | `chore`: pom v2 (Java 24, JavaFX, MySQL, JUnit/Mockito/H2), limpieza del repo y modelo de datos | — | ✅ |
+| 2 | Pedro | `feat(ui)`: ventana principal, navegación y hoja de estilos | 1 | ✅ |
+| 3 | Fernando | `feat(bd)`: `schema.sql`, `config.properties`, conexión JDBC y DAOs con JOIN y filtros | 1 | ✅ |
+| 4 | Fernando | `feat`: servicios con transacciones e importación del CSV | 3 | ✅ |
+| 5 | Pedro | `feat(ui)`: pantalla de gestión de empresas + formulario | 2, 4 | ✅ |
+| 6 | Fernando | `feat(ui)`: listado de ofertas con filtros, cambio de estado y formulario de oferta | 4, 5 | ✅ |
+| 7 | Pedro | `feat(ui)`: detalle de oferta + panel de entrevistas + formulario de entrevista | 6 | ✅ |
+| 8 | Pedro | `test`: pruebas JUnit 5 + Mockito + H2 de servicios | 7 | ✅ |
+| 9 | Pedro | `feat(ui)`: validación visual de formularios, colores de estado y atajos de teclado | 7 | ✅ |
+| 10 | Fernando | `docs`: README v2 y tag `v2.0` | 9 | ✅ |
+
+Los servicios (4) se adelantaron a la pantalla de empresas para que las pantallas usaran ya
+`EmpresaService` en lugar de llamar directamente a los DAOs.
 
 ---
 
