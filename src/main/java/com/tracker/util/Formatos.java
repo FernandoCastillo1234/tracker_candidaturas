@@ -46,4 +46,24 @@ public final class Formatos {
     public static String texto(String texto) {
         return texto == null || texto.isBlank() ? "—" : texto;
     }
+
+    /**
+     * Convierte un importe escrito por el usuario ("24000", "24.000", "24000,50").
+     *
+     * @param texto texto introducido
+     * @return el número o {@code null} si el texto está vacío
+     * @throws NumberFormatException si el texto no es un número válido
+     */
+    public static Double numero(String texto) {
+        if (texto == null || texto.isBlank()) {
+            return null;
+        }
+        String limpio = texto.trim().replace("€", "").replace(" ", "");
+        if (limpio.contains(",")) {
+            limpio = limpio.replace(".", "").replace(',', '.');
+        } else if (limpio.matches("\\d{1,3}(\\.\\d{3})+")) {
+            limpio = limpio.replace(".", "");
+        }
+        return Double.parseDouble(limpio);
+    }
 }

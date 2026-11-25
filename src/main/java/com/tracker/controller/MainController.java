@@ -23,6 +23,7 @@ public class MainController {
     @FXML
     private void initialize() {
         Navegador.setContenedor(contenido);
+        mostrarOfertas();
     }
 
     @FXML
