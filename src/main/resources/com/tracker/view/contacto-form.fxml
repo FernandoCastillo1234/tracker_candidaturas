@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="480.0" spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tracker.controller.ContactoFormController">
+    <padding>
+        <Insets bottom="20.0" left="24.0" right="24.0" top="20.0"/>
+    </padding>
+    <Label fx:id="lblTitulo" styleClass="titulo-pantalla" text="Nuevo contacto"/>
+    <Label styleClass="texto-secundario" text="Los campos con * son obligatorios. Indica al menos un email o un teléfono."
+           wrapText="true"/>
+
+    <GridPane hgap="12.0" vgap="10.0">
+        <columnConstraints>
+            <ColumnConstraints minWidth="110.0"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+        </columnConstraints>
+        <Label labelFor="$txtNombre" mnemonicParsing="true" styleClass="etiqueta-campo" text="_Nombre *"
+               GridPane.rowIndex="0"/>
+        <TextField fx:id="txtNombre" promptText="Ej. Laura Gómez" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                   accessibleText="Nombre del contacto, obligatorio"/>
+
+        <Label labelFor="$cmbEmpresa" mnemonicParsing="true" styleClass="etiqueta-campo" text="_Empresa *"
+               GridPane.rowIndex="1"/>
+        <ComboBox fx:id="cmbEmpresa" maxWidth="Infinity" promptText="Elige una empresa" GridPane.columnIndex="1"
+                  GridPane.rowIndex="1" accessibleText="Empresa del contacto, obligatoria"/>
+
+        <Label labelFor="$txtCargo" mnemonicParsing="true" styleClass="etiqueta-campo" text="_Cargo"
+               GridPane.rowIndex="2"/>
+        <TextField fx:id="txtCargo" promptText="Ej. Técnica de selección" GridPane.columnIndex="1"
+                   GridPane.rowIndex="2" accessibleText="Cargo del contacto"/>
+
+        <Label labelFor="$txtEmail" mnemonicParsing="true" styleClass="etiqueta-campo" text="E_mail"
+               GridPane.rowIndex="3"/>
+        <TextField fx:id="txtEmail" promptText="nombre@empresa.com" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                   accessibleText="Correo electrónico del contacto"/>
+
+        <Label labelFor="$txtTelefono" mnemonicParsing="true" styleClass="etiqueta-campo" text="_Teléfono"
+               GridPane.rowIndex="4"/>
+        <TextField fx:id="txtTelefono" promptText="+34 600 000 000" GridPane.columnIndex="1" GridPane.rowIndex="4"
+                   accessibleText="Teléfono del contacto"/>
+
+        <Label labelFor="$txtLinkedin" mnemonicParsing="true" styleClass="etiqueta-campo" text="_LinkedIn"
+               GridPane.rowIndex="5"/>
+        <TextField fx:id="txtLinkedin" promptText="https://www.linkedin.com/in/..." GridPane.columnIndex="1"
+                   GridPane.rowIndex="5" accessibleText="Perfil de LinkedIn del contacto"/>
+    </GridPane>
+
+    <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true"/>
+
+    <HBox alignment="CENTER_RIGHT" spacing="10.0">
+        <Button cancelButton="true" onAction="#cancelar" text="Cancelar"/>
+        <Button fx:id="btnGuardar" defaultButton="true" onAction="#guardar" styleClass="boton-primario"
+                text="Guardar"/>
+    </HBox>
+</VBox>
