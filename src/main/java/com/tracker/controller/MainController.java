@@ -21,6 +21,8 @@ public class MainController {
     @FXML
     private ToggleButton btnEmpresas;
     @FXML
+    private ToggleButton btnContactos;
+    @FXML
     private Label lblSeccion;
 
     @FXML
@@ -44,6 +46,7 @@ public class MainController {
         var atajos = contenido.getScene().getAccelerators();
         atajos.put(new KeyCodeCombination(KeyCode.DIGIT1, KeyCombination.SHORTCUT_DOWN), this::mostrarOfertas);
         atajos.put(new KeyCodeCombination(KeyCode.DIGIT2, KeyCombination.SHORTCUT_DOWN), this::mostrarEmpresas);
+        atajos.put(new KeyCodeCombination(KeyCode.DIGIT3, KeyCombination.SHORTCUT_DOWN), this::mostrarContactos);
     }
 
     @FXML
@@ -54,6 +57,11 @@ public class MainController {
     @FXML
     private void mostrarEmpresas() {
         abrir(btnEmpresas, "empresas.fxml", "Empresas");
+    }
+
+    @FXML
+    private void mostrarContactos() {
+        abrir(btnContactos, "contactos.fxml", "Contactos");
     }
 
     private void abrir(ToggleButton boton, String vista, String seccion) {

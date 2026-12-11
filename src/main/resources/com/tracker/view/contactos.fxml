@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="14.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.tracker.controller.ContactosController">
+    <HBox alignment="CENTER_LEFT" spacing="10.0">
+        <Label styleClass="titulo-pantalla" text="Contactos"/>
+        <Label fx:id="lblTotal" styleClass="texto-secundario"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnNuevo" onAction="#nuevoContacto" styleClass="boton-primario" text="+ Nuevo contacto"
+                accessibleText="Nuevo contacto (Ctrl+N)"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="tarjeta">
+        <Label fx:id="lblBuscar" labelFor="$txtBuscar" mnemonicParsing="true" text="_Buscar"/>
+        <TextField fx:id="txtBuscar" prefWidth="280.0" promptText="Nombre, cargo o email"
+                   accessibleText="Buscar contactos por nombre, cargo o email"/>
+        <Label labelFor="$cmbEmpresa" mnemonicParsing="true" text="Em_presa"/>
+        <ComboBox fx:id="cmbEmpresa" prefWidth="220.0" promptText="Todas las empresas"
+                  accessibleText="Filtrar contactos por empresa"/>
+        <Button onAction="#limpiarFiltros" text="Limpiar"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnEditar" onAction="#editarContacto" text="Editar"/>
+        <Button fx:id="btnEliminar" onAction="#eliminarContacto" styleClass="boton-peligro" text="Eliminar"/>
+    </HBox>
+
+    <TableView fx:id="tablaContactos" VBox.vgrow="ALWAYS" accessibleText="Tabla de contactos">
+        <columns>
+            <TableColumn fx:id="colNombre" prefWidth="190.0" text="Nombre"/>
+            <TableColumn fx:id="colCargo" prefWidth="170.0" text="Cargo"/>
+            <TableColumn fx:id="colEmpresa" prefWidth="160.0" text="Empresa"/>
+            <TableColumn fx:id="colEmail" prefWidth="210.0" text="Email"/>
+            <TableColumn fx:id="colTelefono" prefWidth="130.0" text="Teléfono"/>
+            <TableColumn fx:id="colLinkedin" prefWidth="200.0" text="LinkedIn"/>
+        </columns>
+        <columnResizePolicy>
+            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+        </columnResizePolicy>
+        <placeholder>
+            <Label text="No hay contactos que coincidan con la búsqueda"/>
+        </placeholder>
+    </TableView>
+</VBox>
