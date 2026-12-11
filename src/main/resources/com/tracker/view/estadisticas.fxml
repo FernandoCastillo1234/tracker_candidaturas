@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<ScrollPane fitToWidth="true" styleClass="scroll-transparente" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tracker.controller.EstadisticasController">
+    <VBox spacing="14.0">
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <Label styleClass="titulo-pantalla" text="Estadísticas"/>
+            <Label styleClass="texto-secundario" text="Resumen de tus candidaturas"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button onAction="#actualizar" mnemonicParsing="true" text="_Actualizar"
+                    accessibleText="Actualizar estadísticas (F5)"/>
+        </HBox>
+
+        <HBox spacing="14.0">
+            <VBox styleClass="tarjeta, indicador" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="Ofertas registradas"/>
+                <Label fx:id="lblTotal" styleClass="indicador-valor"/>
+            </VBox>
+            <VBox styleClass="tarjeta, indicador" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="Aceptadas"/>
+                <Label fx:id="lblAceptadas" styleClass="indicador-valor"/>
+            </VBox>
+            <VBox styleClass="tarjeta, indicador" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="Porcentaje de éxito"/>
+                <Label fx:id="lblExito" styleClass="indicador-valor, indicador-exito"/>
+            </VBox>
+            <VBox styleClass="tarjeta, indicador" HBox.hgrow="ALWAYS">
+                <Label styleClass="indicador-titulo" text="Empresas con ofertas"/>
+                <Label fx:id="lblEmpresas" styleClass="indicador-valor"/>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="14.0">
+            <VBox spacing="8.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <Label styleClass="titulo-seccion" text="Ofertas por estado"/>
+                <BarChart fx:id="graficoEstados" animated="false" legendVisible="false" prefHeight="280.0"
+                          accessibleText="Gráfico de barras con el número de ofertas en cada estado">
+                    <xAxis>
+                        <CategoryAxis label="Estado"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Ofertas" minorTickVisible="false" tickUnit="1"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+            <VBox spacing="8.0" styleClass="tarjeta" minWidth="360.0">
+                <Label styleClass="titulo-seccion" text="Éxito por estado"/>
+                <TableView fx:id="tablaEstados" prefHeight="280.0"
+                           accessibleText="Tabla con el número y porcentaje de ofertas en cada estado">
+                    <columns>
+                        <TableColumn fx:id="colEstado" prefWidth="130.0" text="Estado"/>
+                        <TableColumn fx:id="colEstadoOfertas" prefWidth="90.0" text="Ofertas"/>
+                        <TableColumn fx:id="colEstadoPorcentaje" prefWidth="110.0" text="Porcentaje"/>
+                    </columns>
+                    <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                    </columnResizePolicy>
+                </TableView>
+            </VBox>
+        </HBox>
+
+        <HBox spacing="14.0">
+            <VBox spacing="8.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <Label styleClass="titulo-seccion" text="Ofertas por empresa"/>
+                <BarChart fx:id="graficoEmpresas" animated="false" legendVisible="false" prefHeight="300.0"
+                          accessibleText="Gráfico de barras con el número de ofertas de cada empresa">
+                    <xAxis>
+                        <CategoryAxis label="Empresa"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Ofertas" minorTickVisible="false" tickUnit="1"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+            <VBox spacing="8.0" styleClass="tarjeta" HBox.hgrow="ALWAYS">
+                <Label styleClass="titulo-seccion" text="Postulaciones por mes"/>
+                <BarChart fx:id="graficoMeses" animated="false" legendVisible="false" prefHeight="300.0"
+                          accessibleText="Gráfico de barras con las ofertas enviadas cada mes">
+                    <xAxis>
+                        <CategoryAxis label="Mes"/>
+                    </xAxis>
+                    <yAxis>
+                        <NumberAxis label="Ofertas" minorTickVisible="false" tickUnit="1"/>
+                    </yAxis>
+                </BarChart>
+            </VBox>
+        </HBox>
+
+        <Label fx:id="lblSinDatos" styleClass="texto-secundario"
+               text="Todavía no hay ofertas registradas. Añade alguna para ver las estadísticas."/>
+    </VBox>
+</ScrollPane>

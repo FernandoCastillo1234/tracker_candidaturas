@@ -34,6 +34,9 @@
             <ToggleButton fx:id="btnContactos" mnemonicParsing="true" onAction="#mostrarContactos"
                           styleClass="boton-nav" text="_Contactos" toggleGroup="$grupoSecciones"
                           accessibleHelp="Ctrl+3"/>
+            <ToggleButton fx:id="btnEstadisticas" mnemonicParsing="true" onAction="#mostrarEstadisticas"
+                          styleClass="boton-nav" text="E_stadísticas" toggleGroup="$grupoSecciones"
+                          accessibleHelp="Ctrl+4"/>
         </HBox>
     </top>
     <center>
@@ -48,7 +51,7 @@
             </padding>
             <Label fx:id="lblSeccion" styleClass="texto-secundario"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label styleClass="texto-secundario" text="Ctrl+1-3 cambia de sección · Ctrl+N crea · Supr elimina"/>
+            <Label styleClass="texto-secundario" text="Ctrl+1-4 cambia de sección · Ctrl+N crea · Supr elimina"/>
         </HBox>
     </bottom>
 </BorderPane>
