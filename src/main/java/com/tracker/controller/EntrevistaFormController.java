@@ -74,14 +74,13 @@ public class EntrevistaFormController {
 
         Entrevista datos = new Entrevista();
         datos.setId(entrevista == null ? 0 : entrevista.getId());
-        datos.setIdOferta(oferta.getId());
         datos.setFecha(dpFecha.getValue());
         datos.setTipo(cmbTipo.getValue());
         datos.setResultado(cmbResultado.getValue());
         String notas = txtNotas.getText();
         datos.setNotas(notas == null || notas.isBlank() ? null : notas.trim());
         try {
-            Servicios.entrevistas().guardar(datos);
+            Servicios.entrevistas().guardar(oferta.getId(), datos);
             guardado = true;
             cerrar();
         } catch (ValidacionException e) {

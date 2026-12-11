@@ -12,6 +12,17 @@ CREATE TABLE IF NOT EXISTS empresa (
     CONSTRAINT uk_empresa_nombre UNIQUE (nombre)
 );
 
+CREATE TABLE IF NOT EXISTS contacto (
+    id         INT AUTO_INCREMENT PRIMARY KEY,
+    id_empresa INT NOT NULL,
+    nombre     VARCHAR(100) NOT NULL,
+    cargo      VARCHAR(100),
+    email      VARCHAR(150),
+    telefono   VARCHAR(30),
+    linkedin   VARCHAR(255),
+    CONSTRAINT fk_contacto_empresa FOREIGN KEY (id_empresa) REFERENCES empresa (id)
+);
+
 CREATE TABLE IF NOT EXISTS oferta (
     id               INT AUTO_INCREMENT PRIMARY KEY,
     id_empresa       INT NOT NULL,
@@ -21,7 +32,6 @@ CREATE TABLE IF NOT EXISTS oferta (
     fechaPostulacion DATE NOT NULL,
     enlace           VARCHAR(255),
     salario          DECIMAL(10, 2),
-    notas            TEXT,
     CONSTRAINT fk_oferta_empresa FOREIGN KEY (id_empresa) REFERENCES empresa (id),
     CONSTRAINT ck_oferta_estado CHECK (estado IN ('pendiente', 'entrevista', 'rechazado', 'aceptado')),
     CONSTRAINT ck_oferta_salario CHECK (salario IS NULL OR salario >= 0)
@@ -36,4 +46,12 @@ CREATE TABLE IF NOT EXISTS entrevista (
     resultado VARCHAR(20) NOT NULL DEFAULT 'pendiente',
     CONSTRAINT fk_entrevista_oferta FOREIGN KEY (id_oferta) REFERENCES oferta (id),
     CONSTRAINT ck_entrevista_resultado CHECK (resultado IN ('pendiente', 'positivo', 'negativo'))
+);
+
+CREATE TABLE IF NOT EXISTS nota (
+    id        INT AUTO_INCREMENT PRIMARY KEY,
+    id_oferta INT NOT NULL,
+    texto     VARCHAR(1000) NOT NULL,
+    fecha     DATETIME NOT NULL,
+    CONSTRAINT fk_nota_oferta FOREIGN KEY (id_oferta) REFERENCES oferta (id)
 );

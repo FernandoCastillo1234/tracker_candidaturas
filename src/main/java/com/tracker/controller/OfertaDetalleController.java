@@ -200,7 +200,7 @@ public class OfertaDetalleController {
         lblSalario.setText(Formatos.salario(oferta.getSalario()));
         mostrarEnlace(lnkEnlace, oferta.getEnlace());
         lblDescripcion.setText(Formatos.texto(oferta.getDescripcion()));
-        lblNotas.setText(Formatos.texto(oferta.getNotas()));
+        lblNotas.setText(oferta.getNumNotas() == 1 ? "1 nota" : oferta.getNumNotas() + " notas");
 
         Empresa empresa = oferta.getEmpresa();
         lblEmpresa.setText(empresa.getNombre());

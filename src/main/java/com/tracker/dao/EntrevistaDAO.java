@@ -1,103 +1,28 @@
 package com.tracker.dao;
 
 import com.tracker.model.Entrevista;
+import jakarta.persistence.EntityManager;
 
-import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 public class EntrevistaDAO {
 
-    private static final String SELECT_BASE =
-            "SELECT id, id_oferta, fecha, tipo, notas, resultado FROM entrevista";
-
-    public List<Entrevista> listarPorOferta(Connection con, int idOferta) throws SQLException {
-        try (PreparedStatement ps = con.prepareStatement(SELECT_BASE + " WHERE id_oferta = ? ORDER BY fecha, id")) {
-            ps.setInt(1, idOferta);
-            try (ResultSet rs = ps.executeQuery()) {
-                List<Entrevista> entrevistas = new ArrayList<>();
-                while (rs.next()) {
-                    entrevistas.add(mapear(rs));
-                }
-                return entrevistas;
-            }
-        }
+    public List<Entrevista> listarPorOferta(EntityManager em, int idOferta) {
+        return em.createQuery("from Entrevista e where e.oferta.id = :id order by e.fecha desc, e.id desc", Entrevista.class)
+                .setParameter("id", idOferta)
+                .getResultList();
     }
 
-    public Optional<Entrevista> buscarPorId(Connection con, int id) throws SQLException {
-        try (PreparedStatement ps = con.prepareStatement(SELECT_BASE + " WHERE id = ?")) {
-            ps.setInt(1, id);
-            try (ResultSet rs = ps.executeQuery()) {
-                return rs.next() ? Optional.of(mapear(rs)) : Optional.empty();
-            }
-        }
+    public Optional<Entrevista> buscarPorId(EntityManager em, int id) {
+        return Optional.ofNullable(em.find(Entrevista.class, id));
     }
 
-    public void insertar(Connection con, Entrevista entrevista) throws SQLException {
-        String sql = "INSERT INTO entrevista (id_oferta, fecha, tipo, notas, resultado) VALUES (?, ?, ?, ?, ?)";
-        try (PreparedStatement ps = con.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-            ps.setInt(1, entrevista.getIdOferta());
-            ps.setDate(2, Date.valueOf(entrevista.getFecha()));
-            ps.setString(3, entrevista.getTipo());
-            ps.setString(4, entrevista.getNotas());
-            ps.setString(5, entrevista.getResultado());
-            ps.executeUpdate();
-            try (ResultSet keys = ps.getGeneratedKeys()) {
-                if (keys.next()) {
-                    entrevista.setId(keys.getInt(1));
-                }
-            }
-        }
+    public void insertar(EntityManager em, Entrevista entrevista) {
+        em.persist(entrevista);
     }
 
-    public boolean actualizar(Connection con, Entrevista entrevista) throws SQLException {
-        String sql = "UPDATE entrevista SET fecha = ?, tipo = ?, notas = ?, resultado = ? WHERE id = ?";
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setDate(1, Date.valueOf(entrevista.getFecha()));
-            ps.setString(2, entrevista.getTipo());
-            ps.setString(3, entrevista.getNotas());
-            ps.setString(4, entrevista.getResultado());
-            ps.setInt(5, entrevista.getId());
-            return ps.executeUpdate() > 0;
-        }
-    }
-
-    public boolean borrar(Connection con, int id) throws SQLException {
-        try (PreparedStatement ps = con.prepareStatement("DELETE FROM entrevista WHERE id = ?")) {
-            ps.setInt(1, id);
-            return ps.executeUpdate() > 0;
-        }
-    }
-
-    public int borrarPorOferta(Connection con, int idOferta) throws SQLException {
-        try (PreparedStatement ps = con.prepareStatement("DELETE FROM entrevista WHERE id_oferta = ?")) {
-            ps.setInt(1, idOferta);
-            return ps.executeUpdate();
-        }
-    }
-
-    public int borrarPorEmpresa(Connection con, int idEmpresa) throws SQLException {
-        String sql = "DELETE FROM entrevista WHERE id_oferta IN (SELECT id FROM oferta WHERE id_empresa = ?)";
-        try (PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, idEmpresa);
-            return ps.executeUpdate();
-        }
-    }
-
-    private static Entrevista mapear(ResultSet rs) throws SQLException {
-        Entrevista entrevista = new Entrevista();
-        entrevista.setId(rs.getInt("id"));
-        entrevista.setIdOferta(rs.getInt("id_oferta"));
-        entrevista.setFecha(rs.getDate("fecha").toLocalDate());
-        entrevista.setTipo(rs.getString("tipo"));
-        entrevista.setNotas(rs.getString("notas"));
-        entrevista.setResultado(rs.getString("resultado"));
-        return entrevista;
+    public void borrar(EntityManager em, Entrevista entrevista) {
+        em.remove(entrevista);
     }
 }

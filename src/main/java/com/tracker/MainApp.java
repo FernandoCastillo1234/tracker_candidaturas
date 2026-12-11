@@ -1,7 +1,8 @@
 package com.tracker;
 
-import com.tracker.db.ConexionBD;
-import com.tracker.db.InicializadorEsquema;
+import com.tracker.db.ConfiguracionBD;
+import com.tracker.db.DatosException;
+import com.tracker.db.GestorJpa;
 import com.tracker.service.Servicios;
 import com.tracker.util.Alertas;
 import com.tracker.util.Navegador;
@@ -13,7 +14,6 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 public class MainApp extends Application {
 
@@ -37,15 +37,16 @@ public class MainApp extends Application {
         stage.show();
     }
 
+    @Override
+    public void stop() {
+        Servicios.cerrar();
+    }
+
     private boolean conectarBaseDatos() {
         try {
-            ConexionBD conexion = new ConexionBD();
-            if (conexion.isInicializarEsquema()) {
-                InicializadorEsquema.ejecutar(conexion);
-            }
-            Servicios.inicializar(conexion);
+            Servicios.inicializar(new GestorJpa(ConfiguracionBD.propiedadesJpa()));
             return true;
-        } catch (SQLException | IllegalStateException e) {
+        } catch (DatosException | IllegalStateException e) {
             Alertas.error("No se pudo conectar con la base de datos",
                     e.getMessage() + "\n\nRevisa config.properties o las variables de entorno TRACKER_DB_*.");
             return false;

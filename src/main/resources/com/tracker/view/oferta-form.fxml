@@ -47,10 +47,6 @@
         <Label styleClass="etiqueta-campo" text="Descripción" GridPane.rowIndex="6"/>
         <TextArea fx:id="txtDescripcion" prefRowCount="3" wrapText="true" GridPane.columnIndex="1"
                   GridPane.rowIndex="6"/>
-
-        <Label styleClass="etiqueta-campo" text="Notas" GridPane.rowIndex="7"/>
-        <TextArea fx:id="txtNotas" prefRowCount="2" wrapText="true" GridPane.columnIndex="1"
-                  GridPane.rowIndex="7"/>
     </GridPane>
 
     <Label fx:id="lblError" styleClass="mensaje-error" wrapText="true"/>

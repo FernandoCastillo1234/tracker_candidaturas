@@ -1,8 +1,8 @@
 package com.tracker.service;
 
 import com.tracker.dao.EmpresaDAO;
-import com.tracker.dao.EntrevistaDAO;
 import com.tracker.dao.OfertaDAO;
+import com.tracker.db.GestorJpa;
 import com.tracker.model.Empresa;
 import com.tracker.model.FiltroOferta;
 import com.tracker.model.Oferta;
@@ -14,61 +14,63 @@ import java.util.Optional;
 
 public class EmpresaService {
 
-    private final GestorTransacciones tx;
+    private final GestorJpa jpa;
     private final EmpresaDAO empresaDAO;
     private final OfertaDAO ofertaDAO;
-    private final EntrevistaDAO entrevistaDAO;
 
-    public EmpresaService(GestorTransacciones tx, EmpresaDAO empresaDAO, OfertaDAO ofertaDAO,
-                          EntrevistaDAO entrevistaDAO) {
-        this.tx = tx;
+    public EmpresaService(GestorJpa jpa, EmpresaDAO empresaDAO, OfertaDAO ofertaDAO) {
+        this.jpa = jpa;
         this.empresaDAO = empresaDAO;
         this.ofertaDAO = ofertaDAO;
-        this.entrevistaDAO = entrevistaDAO;
     }
 
     public List<Empresa> listar() {
-        return tx.consultar(empresaDAO::listar);
+        return jpa.consultar(empresaDAO::listar);
     }
 
     public List<Empresa> buscar(String texto) {
         if (texto == null || texto.isBlank()) {
             return listar();
         }
-        return tx.consultar(con -> empresaDAO.buscar(con, texto.trim()));
+        return jpa.consultar(em -> empresaDAO.buscar(em, texto.trim()));
     }
 
     public Optional<Empresa> buscarPorId(int id) {
-        return tx.consultar(con -> empresaDAO.buscarPorId(con, id));
+        return jpa.consultar(em -> empresaDAO.buscarPorId(em, id));
     }
 
     public List<Oferta> ofertasDe(int idEmpresa) {
-        return tx.consultar(con -> ofertaDAO.buscar(con, new FiltroOferta().setIdEmpresa(idEmpresa)));
+        return jpa.consultar(em -> ofertaDAO.buscar(em, new FiltroOferta().setIdEmpresa(idEmpresa)));
     }
 
     public void guardar(Empresa empresa) {
         validar(empresa);
-        tx.enTransaccion(con -> {
-            Optional<Empresa> mismoNombre = empresaDAO.buscarPorNombre(con, empresa.getNombre());
+        jpa.enTransaccion(em -> {
+            Optional<Empresa> mismoNombre = empresaDAO.buscarPorNombre(em, empresa.getNombre());
             if (mismoNombre.isPresent() && mismoNombre.get().getId() != empresa.getId()) {
                 throw new ValidacionException("Ya existe una empresa llamada " + empresa.getNombre().trim());
             }
+            empresa.setNombre(empresa.getNombre().trim());
             if (empresa.getId() == 0) {
-                empresaDAO.insertar(con, empresa);
-            } else if (!empresaDAO.actualizar(con, empresa)) {
-                throw new ValidacionException("La empresa ya no existe");
+                empresaDAO.insertar(em, empresa);
+            } else {
+                Empresa actual = empresaDAO.buscarPorId(em, empresa.getId())
+                        .orElseThrow(() -> new ValidacionException("La empresa ya no existe"));
+                actual.setNombre(empresa.getNombre());
+                actual.setSector(empresa.getSector());
+                actual.setWeb(empresa.getWeb());
+                actual.setFechaRegistro(empresa.getFechaRegistro());
             }
             return null;
         });
     }
 
     public int borrar(int id) {
-        return tx.enTransaccion(con -> {
-            entrevistaDAO.borrarPorEmpresa(con, id);
-            int ofertas = ofertaDAO.borrarPorEmpresa(con, id);
-            if (!empresaDAO.borrar(con, id)) {
-                throw new ValidacionException("La empresa ya no existe");
-            }
+        return jpa.enTransaccion(em -> {
+            Empresa empresa = empresaDAO.buscarPorId(em, id)
+                    .orElseThrow(() -> new ValidacionException("La empresa ya no existe"));
+            int ofertas = empresa.getOfertas().size();
+            empresaDAO.borrar(em, empresa);
             return ofertas;
         });
     }

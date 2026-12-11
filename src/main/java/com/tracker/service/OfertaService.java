@@ -1,11 +1,12 @@
 package com.tracker.service;
 
 import com.tracker.dao.EmpresaDAO;
-import com.tracker.dao.EntrevistaDAO;
 import com.tracker.dao.OfertaDAO;
+import com.tracker.db.GestorJpa;
 import com.tracker.model.Empresa;
 import com.tracker.model.EstadoOferta;
 import com.tracker.model.FiltroOferta;
+import com.tracker.model.Nota;
 import com.tracker.model.Oferta;
 
 import java.io.IOException;
@@ -24,17 +25,14 @@ public class OfertaService {
     private static final DateTimeFormatter FORMATO_CSV = DateTimeFormatter.ofPattern("dd/MM/yyyy");
     private static final int COLUMNAS_CSV = 7;
 
-    private final GestorTransacciones tx;
+    private final GestorJpa jpa;
     private final OfertaDAO ofertaDAO;
     private final EmpresaDAO empresaDAO;
-    private final EntrevistaDAO entrevistaDAO;
 
-    public OfertaService(GestorTransacciones tx, OfertaDAO ofertaDAO, EmpresaDAO empresaDAO,
-                         EntrevistaDAO entrevistaDAO) {
-        this.tx = tx;
+    public OfertaService(GestorJpa jpa, OfertaDAO ofertaDAO, EmpresaDAO empresaDAO) {
+        this.jpa = jpa;
         this.ofertaDAO = ofertaDAO;
         this.empresaDAO = empresaDAO;
-        this.entrevistaDAO = entrevistaDAO;
     }
 
     public List<Oferta> buscar(FiltroOferta filtro) {
@@ -50,23 +48,32 @@ public class OfertaService {
         if (!errores.isEmpty()) {
             throw new ValidacionException(errores);
         }
-        return tx.consultar(con -> ofertaDAO.buscar(con, filtro));
+        return jpa.consultar(em -> ofertaDAO.buscar(em, filtro));
     }
 
     public Optional<Oferta> buscarPorId(int id) {
-        return tx.consultar(con -> ofertaDAO.buscarPorId(con, id));
+        return jpa.consultar(em -> ofertaDAO.buscarPorId(em, id));
     }
 
     public void guardar(Oferta oferta) {
         validar(oferta);
-        tx.enTransaccion(con -> {
-            if (empresaDAO.buscarPorId(con, oferta.getEmpresa().getId()).isEmpty()) {
-                throw new ValidacionException("La empresa seleccionada ya no existe");
-            }
+        jpa.enTransaccion(em -> {
+            Empresa empresa = empresaDAO.buscarPorId(em, oferta.getEmpresa().getId())
+                    .orElseThrow(() -> new ValidacionException("La empresa seleccionada ya no existe"));
             if (oferta.getId() == 0) {
-                ofertaDAO.insertar(con, oferta);
-            } else if (!ofertaDAO.actualizar(con, oferta)) {
-                throw new ValidacionException("La oferta ya no existe");
+                oferta.setTitulo(oferta.getTitulo().trim());
+                oferta.setEmpresa(empresa);
+                ofertaDAO.insertar(em, oferta);
+            } else {
+                Oferta actual = ofertaDAO.buscarPorId(em, oferta.getId())
+                        .orElseThrow(() -> new ValidacionException("La oferta ya no existe"));
+                actual.setEmpresa(empresa);
+                actual.setTitulo(oferta.getTitulo().trim());
+                actual.setDescripcion(oferta.getDescripcion());
+                actual.setEstado(oferta.getEstado());
+                actual.setFechaPostulacion(oferta.getFechaPostulacion());
+                actual.setEnlace(oferta.getEnlace());
+                actual.setSalario(oferta.getSalario());
             }
             return null;
         });
@@ -76,20 +83,20 @@ public class OfertaService {
         if (estado == null) {
             throw new ValidacionException("Debes elegir un estado");
         }
-        tx.enTransaccion(con -> {
-            if (!ofertaDAO.actualizarEstado(con, id, estado)) {
-                throw new ValidacionException("La oferta ya no existe");
-            }
+        jpa.enTransaccion(em -> {
+            ofertaDAO.buscarPorId(em, id)
+                    .orElseThrow(() -> new ValidacionException("La oferta ya no existe"))
+                    .setEstado(estado);
             return null;
         });
     }
 
     public int borrar(int id) {
-        return tx.enTransaccion(con -> {
-            int entrevistas = entrevistaDAO.borrarPorOferta(con, id);
-            if (!ofertaDAO.borrar(con, id)) {
-                throw new ValidacionException("La oferta ya no existe");
-            }
+        return jpa.enTransaccion(em -> {
+            Oferta oferta = ofertaDAO.buscarPorId(em, id)
+                    .orElseThrow(() -> new ValidacionException("La oferta ya no existe"));
+            int entrevistas = oferta.getEntrevistas().size();
+            ofertaDAO.borrar(em, oferta);
             return entrevistas;
         });
     }
@@ -102,7 +109,7 @@ public class OfertaService {
             throw new ValidacionException("No se pudo leer el archivo " + archivo.getFileName() + ": " + e.getMessage());
         }
 
-        return tx.enTransaccion(con -> {
+        return jpa.enTransaccion(em -> {
             int importadas = 0;
             int duplicadas = 0;
             List<String> errores = new ArrayList<>();
@@ -126,17 +133,17 @@ public class OfertaService {
                 }
 
                 String nombreEmpresa = campos[2].trim();
-                Empresa empresa = empresaDAO.buscarPorNombre(con, nombreEmpresa).orElse(null);
+                Empresa empresa = empresaDAO.buscarPorNombre(em, nombreEmpresa).orElse(null);
                 if (empresa == null) {
                     empresa = new Empresa(0, nombreEmpresa, null, null, LocalDate.now());
-                    empresaDAO.insertar(con, empresa);
+                    empresaDAO.insertar(em, empresa);
                 }
                 oferta.setEmpresa(empresa);
 
-                if (ofertaDAO.existe(con, oferta.getTitulo(), empresa.getId(), oferta.getFechaPostulacion())) {
+                if (ofertaDAO.existe(em, oferta.getTitulo(), empresa.getId(), oferta.getFechaPostulacion())) {
                     duplicadas++;
                 } else {
-                    ofertaDAO.insertar(con, oferta);
+                    ofertaDAO.insertar(em, oferta);
                     importadas++;
                 }
             }
@@ -154,7 +161,9 @@ public class OfertaService {
         oferta.setEstado(EstadoOferta.desdeTexto(campos[3]));
         oferta.setFechaPostulacion(LocalDate.parse(campos[4].trim(), FORMATO_CSV));
         oferta.setEnlace(campos[5].isBlank() ? null : campos[5].trim());
-        oferta.setNotas(campos[6].isBlank() ? null : campos[6].trim());
+        if (!campos[6].isBlank()) {
+            oferta.addNota(new Nota(campos[6].trim(), oferta.getFechaPostulacion().atStartOfDay()));
+        }
         return oferta;
     }
 

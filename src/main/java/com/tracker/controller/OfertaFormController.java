@@ -39,8 +39,6 @@ public class OfertaFormController {
     @FXML
     private TextArea txtDescripcion;
     @FXML
-    private TextArea txtNotas;
-    @FXML
     private Label lblError;
 
     private Oferta oferta;
@@ -78,7 +76,6 @@ public class OfertaFormController {
                 : BigDecimal.valueOf(oferta.getSalario()).stripTrailingZeros().toPlainString().replace('.', ','));
         txtEnlace.setText(oferta.getEnlace());
         txtDescripcion.setText(oferta.getDescripcion());
-        txtNotas.setText(oferta.getNotas());
     }
 
     public boolean isGuardado() {
@@ -112,7 +109,6 @@ public class OfertaFormController {
         datos.setSalario(salario);
         datos.setEnlace(textoOpcional(txtEnlace.getText()));
         datos.setDescripcion(textoOpcional(txtDescripcion.getText()));
-        datos.setNotas(textoOpcional(txtNotas.getText()));
         try {
             Servicios.ofertas().guardar(datos);
             guardado = true;

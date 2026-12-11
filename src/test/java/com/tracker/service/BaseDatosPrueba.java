@@ -1,28 +1,35 @@
 package com.tracker.service;
 
-import com.tracker.db.InicializadorEsquema;
-import com.tracker.db.ProveedorConexion;
+import com.tracker.db.GestorJpa;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 
-import java.sql.DriverManager;
-import java.sql.SQLException;
+import java.util.Map;
 import java.util.UUID;
 
 abstract class BaseDatosPrueba {
 
-    protected ProveedorConexion proveedor;
+    protected GestorJpa jpa;
     protected EmpresaService empresas;
     protected OfertaService ofertas;
     protected EntrevistaService entrevistas;
 
     @BeforeEach
-    void crearBaseDatos() throws SQLException {
-        String url = "jdbc:h2:mem:" + UUID.randomUUID() + ";MODE=MySQL;DB_CLOSE_DELAY=-1";
-        proveedor = () -> DriverManager.getConnection(url, "sa", "");
-        InicializadorEsquema.ejecutar(proveedor);
-        Servicios.inicializar(proveedor);
+    void crearBaseDatos() {
+        jpa = new GestorJpa(Map.of(
+                "jakarta.persistence.jdbc.driver", "org.h2.Driver",
+                "jakarta.persistence.jdbc.url", "jdbc:h2:mem:" + UUID.randomUUID() + ";MODE=MySQL;DB_CLOSE_DELAY=-1",
+                "jakarta.persistence.jdbc.user", "sa",
+                "jakarta.persistence.jdbc.password", "",
+                "hibernate.hbm2ddl.auto", "create-drop"));
+        Servicios.inicializar(jpa);
         empresas = Servicios.empresas();
         ofertas = Servicios.ofertas();
         entrevistas = Servicios.entrevistas();
+    }
+
+    @AfterEach
+    void cerrarBaseDatos() {
+        jpa.close();
     }
 }

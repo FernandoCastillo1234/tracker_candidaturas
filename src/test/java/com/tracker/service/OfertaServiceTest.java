@@ -116,11 +116,10 @@ class OfertaServiceTest extends BaseDatosPrueba {
     void primeraEntrevistaPasaLaOfertaAEstadoEntrevista() {
         Oferta oferta = crearOferta("Dev", crearEmpresa("Indra"), EstadoOferta.PENDIENTE, null, LocalDate.now());
         Entrevista entrevista = new Entrevista();
-        entrevista.setIdOferta(oferta.getId());
         entrevista.setFecha(LocalDate.now());
         entrevista.setTipo("técnica");
 
-        entrevistas.guardar(entrevista);
+        entrevistas.guardar(oferta.getId(), entrevista);
 
         Oferta actualizada = ofertas.buscarPorId(oferta.getId()).orElseThrow();
         assertEquals(EstadoOferta.ENTREVISTA, actualizada.getEstado());
@@ -134,10 +133,9 @@ class OfertaServiceTest extends BaseDatosPrueba {
         Oferta oferta = crearOferta("Dev", indra, EstadoOferta.PENDIENTE, null, LocalDate.now());
         crearOferta("Otra", bbva, EstadoOferta.PENDIENTE, null, LocalDate.now());
         Entrevista entrevista = new Entrevista();
-        entrevista.setIdOferta(oferta.getId());
         entrevista.setFecha(LocalDate.now());
         entrevista.setTipo("online");
-        entrevistas.guardar(entrevista);
+        entrevistas.guardar(oferta.getId(), entrevista);
 
         int borradas = empresas.borrar(indra.getId());
 

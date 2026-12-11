@@ -2,6 +2,7 @@ package com.tracker.service;
 
 import com.tracker.dao.EntrevistaDAO;
 import com.tracker.dao.OfertaDAO;
+import com.tracker.db.GestorJpa;
 import com.tracker.model.Entrevista;
 import com.tracker.model.EstadoOferta;
 import com.tracker.model.Oferta;
@@ -11,49 +12,56 @@ import java.util.List;
 
 public class EntrevistaService {
 
-    private final GestorTransacciones tx;
+    private final GestorJpa jpa;
     private final EntrevistaDAO entrevistaDAO;
     private final OfertaDAO ofertaDAO;
 
-    public EntrevistaService(GestorTransacciones tx, EntrevistaDAO entrevistaDAO, OfertaDAO ofertaDAO) {
-        this.tx = tx;
+    public EntrevistaService(GestorJpa jpa, EntrevistaDAO entrevistaDAO, OfertaDAO ofertaDAO) {
+        this.jpa = jpa;
         this.entrevistaDAO = entrevistaDAO;
         this.ofertaDAO = ofertaDAO;
     }
 
     public List<Entrevista> listarPorOferta(int idOferta) {
-        return tx.consultar(con -> entrevistaDAO.listarPorOferta(con, idOferta));
+        return jpa.consultar(em -> entrevistaDAO.listarPorOferta(em, idOferta));
     }
 
-    public void guardar(Entrevista entrevista) {
-        validar(entrevista);
-        tx.enTransaccion(con -> {
-            Oferta oferta = ofertaDAO.buscarPorId(con, entrevista.getIdOferta())
+    public void guardar(int idOferta, Entrevista entrevista) {
+        validar(idOferta, entrevista);
+        jpa.enTransaccion(em -> {
+            Oferta oferta = ofertaDAO.buscarPorId(em, idOferta)
                     .orElseThrow(() -> new ValidacionException("La oferta ya no existe"));
             if (entrevista.getId() == 0) {
-                entrevistaDAO.insertar(con, entrevista);
+                oferta.addEntrevista(entrevista);
+                entrevistaDAO.insertar(em, entrevista);
                 if (oferta.getEstado() == EstadoOferta.PENDIENTE) {
-                    ofertaDAO.actualizarEstado(con, oferta.getId(), EstadoOferta.ENTREVISTA);
+                    oferta.setEstado(EstadoOferta.ENTREVISTA);
                 }
-            } else if (!entrevistaDAO.actualizar(con, entrevista)) {
-                throw new ValidacionException("La entrevista ya no existe");
+            } else {
+                Entrevista actual = entrevistaDAO.buscarPorId(em, entrevista.getId())
+                        .orElseThrow(() -> new ValidacionException("La entrevista ya no existe"));
+                actual.setFecha(entrevista.getFecha());
+                actual.setTipo(entrevista.getTipo());
+                actual.setResultado(entrevista.getResultado());
+                actual.setNotas(entrevista.getNotas());
             }
             return null;
         });
     }
 
     public void borrar(int id) {
-        tx.enTransaccion(con -> {
-            if (!entrevistaDAO.borrar(con, id)) {
-                throw new ValidacionException("La entrevista ya no existe");
-            }
+        jpa.enTransaccion(em -> {
+            Entrevista entrevista = entrevistaDAO.buscarPorId(em, id)
+                    .orElseThrow(() -> new ValidacionException("La entrevista ya no existe"));
+            entrevista.getOferta().getEntrevistas().remove(entrevista);
+            entrevistaDAO.borrar(em, entrevista);
             return null;
         });
     }
 
-    static void validar(Entrevista entrevista) {
+    static void validar(int idOferta, Entrevista entrevista) {
         List<String> errores = new ArrayList<>();
-        if (entrevista.getIdOferta() == 0) {
+        if (idOferta == 0) {
             errores.add("La entrevista debe pertenecer a una oferta");
         }
         if (entrevista.getFecha() == null) {

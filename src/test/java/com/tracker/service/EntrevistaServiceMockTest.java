@@ -2,26 +2,27 @@ package com.tracker.service;
 
 import com.tracker.dao.EntrevistaDAO;
 import com.tracker.dao.OfertaDAO;
-import com.tracker.db.DatosException;
-import com.tracker.db.ProveedorConexion;
+import com.tracker.db.GestorJpa;
 import com.tracker.model.Entrevista;
 import com.tracker.model.EstadoOferta;
 import com.tracker.model.Oferta;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceException;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
-import java.sql.Connection;
-import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.Optional;
+import java.util.function.Function;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -30,9 +31,9 @@ import static org.mockito.Mockito.when;
 class EntrevistaServiceMockTest {
 
     @Mock
-    private ProveedorConexion proveedor;
+    private GestorJpa jpa;
     @Mock
-    private Connection conexion;
+    private EntityManager em;
     @Mock
     private EntrevistaDAO entrevistaDAO;
     @Mock
@@ -42,56 +43,59 @@ class EntrevistaServiceMockTest {
 
     @BeforeEach
     void preparar() {
-        servicio = new EntrevistaService(new GestorTransacciones(proveedor), entrevistaDAO, ofertaDAO);
+        servicio = new EntrevistaService(jpa, entrevistaDAO, ofertaDAO);
+    }
+
+    private void ejecutarTransaccionesReales() {
+        when(jpa.enTransaccion(any())).thenAnswer(inv -> {
+            Function<EntityManager, Object> operacion = inv.getArgument(0);
+            return operacion.apply(em);
+        });
     }
 
     @Test
-    void nuevaEntrevistaCambiaOfertaPendienteAEntrevistaYConfirma() throws SQLException {
-        when(proveedor.getConexion()).thenReturn(conexion);
-        when(ofertaDAO.buscarPorId(conexion, 7)).thenReturn(Optional.of(oferta(EstadoOferta.PENDIENTE)));
+    void nuevaEntrevistaCambiaOfertaPendienteAEntrevista() {
+        ejecutarTransaccionesReales();
+        Oferta oferta = oferta(EstadoOferta.PENDIENTE);
+        when(ofertaDAO.buscarPorId(em, 7)).thenReturn(Optional.of(oferta));
 
-        servicio.guardar(entrevista());
+        Entrevista entrevista = entrevista();
+        servicio.guardar(7, entrevista);
 
-        verify(entrevistaDAO).insertar(any(Connection.class), any(Entrevista.class));
-        verify(ofertaDAO).actualizarEstado(conexion, 7, EstadoOferta.ENTREVISTA);
-        verify(conexion).commit();
-        verify(conexion, never()).rollback();
+        verify(entrevistaDAO).insertar(em, entrevista);
+        assertEquals(EstadoOferta.ENTREVISTA, oferta.getEstado());
+        assertTrue(oferta.getEntrevistas().contains(entrevista));
+        assertEquals(oferta, entrevista.getOferta());
     }
 
     @Test
-    void noCambiaElEstadoSiLaOfertaYaEstabaAceptada() throws SQLException {
-        when(proveedor.getConexion()).thenReturn(conexion);
-        when(ofertaDAO.buscarPorId(conexion, 7)).thenReturn(Optional.of(oferta(EstadoOferta.ACEPTADO)));
+    void noCambiaElEstadoSiLaOfertaYaEstabaAceptada() {
+        ejecutarTransaccionesReales();
+        Oferta oferta = oferta(EstadoOferta.ACEPTADO);
+        when(ofertaDAO.buscarPorId(em, 7)).thenReturn(Optional.of(oferta));
 
-        servicio.guardar(entrevista());
+        servicio.guardar(7, entrevista());
 
-        verify(ofertaDAO, never()).actualizarEstado(any(), any(Integer.class), any());
+        assertEquals(EstadoOferta.ACEPTADO, oferta.getEstado());
     }
 
     @Test
-    void siFallaLaInsercionSeDeshaceLaTransaccion() throws SQLException {
-        when(proveedor.getConexion()).thenReturn(conexion);
-        when(ofertaDAO.buscarPorId(conexion, 7)).thenReturn(Optional.of(oferta(EstadoOferta.PENDIENTE)));
-        doThrow(new SQLException("fallo simulado")).when(entrevistaDAO).insertar(any(), any());
+    void unErrorAlInsertarSePropagaAlLlamante() {
+        ejecutarTransaccionesReales();
+        when(ofertaDAO.buscarPorId(em, 7)).thenReturn(Optional.of(oferta(EstadoOferta.PENDIENTE)));
+        doThrow(new PersistenceException("fallo simulado")).when(entrevistaDAO).insertar(any(), any());
 
-        assertThrows(DatosException.class, () -> servicio.guardar(entrevista()));
-
-        verify(conexion).rollback();
-        verify(conexion, never()).commit();
+        assertThrows(PersistenceException.class, () -> servicio.guardar(7, entrevista()));
     }
 
     @Test
     void unaEntrevistaInvalidaNoLlegaALaBaseDeDatos() {
-        Entrevista invalida = new Entrevista();
-
-        assertThrows(ValidacionException.class, () -> servicio.guardar(invalida));
-
-        verifyNoInteractions(proveedor, entrevistaDAO, ofertaDAO);
+        assertThrows(ValidacionException.class, () -> servicio.guardar(7, new Entrevista()));
+        verifyNoInteractions(jpa, entrevistaDAO, ofertaDAO);
     }
 
     private static Entrevista entrevista() {
         Entrevista entrevista = new Entrevista();
-        entrevista.setIdOferta(7);
         entrevista.setFecha(LocalDate.of(2026, 10, 1));
         entrevista.setTipo("telefónica");
         return entrevista;

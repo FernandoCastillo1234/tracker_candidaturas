@@ -3,10 +3,11 @@ package com.tracker.service;
 import com.tracker.dao.EmpresaDAO;
 import com.tracker.dao.EntrevistaDAO;
 import com.tracker.dao.OfertaDAO;
-import com.tracker.db.ProveedorConexion;
+import com.tracker.db.GestorJpa;
 
 public final class Servicios {
 
+    private static GestorJpa jpa;
     private static EmpresaService empresas;
     private static OfertaService ofertas;
     private static EntrevistaService entrevistas;
@@ -14,14 +15,20 @@ public final class Servicios {
     private Servicios() {
     }
 
-    public static void inicializar(ProveedorConexion proveedor) {
-        GestorTransacciones tx = new GestorTransacciones(proveedor);
+    public static void inicializar(GestorJpa gestor) {
+        jpa = gestor;
         EmpresaDAO empresaDAO = new EmpresaDAO();
         OfertaDAO ofertaDAO = new OfertaDAO();
         EntrevistaDAO entrevistaDAO = new EntrevistaDAO();
-        empresas = new EmpresaService(tx, empresaDAO, ofertaDAO, entrevistaDAO);
-        ofertas = new OfertaService(tx, ofertaDAO, empresaDAO, entrevistaDAO);
-        entrevistas = new EntrevistaService(tx, entrevistaDAO, ofertaDAO);
+        empresas = new EmpresaService(gestor, empresaDAO, ofertaDAO);
+        ofertas = new OfertaService(gestor, ofertaDAO, empresaDAO);
+        entrevistas = new EntrevistaService(gestor, entrevistaDAO, ofertaDAO);
+    }
+
+    public static void cerrar() {
+        if (jpa != null) {
+            jpa.close();
+        }
     }
 
     public static EmpresaService empresas() {
