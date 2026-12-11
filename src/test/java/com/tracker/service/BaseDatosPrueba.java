@@ -13,6 +13,9 @@ abstract class BaseDatosPrueba {
     protected EmpresaService empresas;
     protected OfertaService ofertas;
     protected EntrevistaService entrevistas;
+    protected ContactoService contactos;
+    protected NotaService notas;
+    protected EstadisticasService estadisticas;
 
     @BeforeEach
     void crearBaseDatos() {
@@ -26,6 +29,9 @@ abstract class BaseDatosPrueba {
         empresas = Servicios.empresas();
         ofertas = Servicios.ofertas();
         entrevistas = Servicios.entrevistas();
+        contactos = Servicios.contactos();
+        notas = Servicios.notas();
+        estadisticas = Servicios.estadisticas();
     }
 
     @AfterEach
