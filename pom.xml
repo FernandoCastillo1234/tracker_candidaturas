@@ -6,7 +6,7 @@
 
     <groupId>com.tracker</groupId>
     <artifactId>tracker-candidaturas</artifactId>
-    <version>2.0</version>
+    <version>3.0</version>
     <name>Tracker de Candidaturas</name>
 
     <properties>
@@ -15,6 +15,7 @@
         <javafx.version>21.0.6</javafx.version>
         <junit.version>5.11.4</junit.version>
         <mockito.version>5.15.2</mockito.version>
+        <hibernate.version>6.6.30.Final</hibernate.version>
     </properties>
 
     <dependencies>
@@ -27,6 +28,12 @@
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-fxml</artifactId>
             <version>${javafx.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.hibernate.orm</groupId>
+            <artifactId>hibernate-core</artifactId>
+            <version>${hibernate.version}</version>
         </dependency>
 
         <dependency>
