@@ -3,6 +3,7 @@ package com.tracker.util;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -36,5 +37,11 @@ class FormatosTest {
     void formateaFechasComoEnElCsv() {
         assertEquals("05/09/2026", Formatos.fecha(LocalDate.of(2026, 9, 5)));
         assertEquals("", Formatos.fecha(null));
+    }
+
+    @Test
+    void formateaLaFechaYHoraDeLasNotas() {
+        assertEquals("05/11/2026 09:07", Formatos.fechaHora(LocalDateTime.of(2026, 11, 5, 9, 7, 30)));
+        assertEquals("", Formatos.fechaHora(null));
     }
 }

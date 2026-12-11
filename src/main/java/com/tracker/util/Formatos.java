@@ -2,16 +2,22 @@ package com.tracker.util;
 
 import java.text.NumberFormat;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
 
 public final class Formatos {
 
     public static final DateTimeFormatter FECHA = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    public static final DateTimeFormatter FECHA_HORA = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
 
     private static final Locale ES = Locale.of("es", "ES");
 
     private Formatos() {
+    }
+
+    public static String fechaHora(LocalDateTime fechaHora) {
+        return fechaHora == null ? "" : FECHA_HORA.format(fechaHora);
     }
 
     public static String fecha(LocalDate fecha) {
