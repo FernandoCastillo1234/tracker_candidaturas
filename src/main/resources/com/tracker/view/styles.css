@@ -48,8 +48,15 @@
     -fx-background-color: -color-primario-hover;
 }
 
-.boton-nav.nav-activo {
+.boton-nav.nav-activo,
+.boton-nav:selected {
     -fx-background-color: -color-secundario;
+}
+
+.barra-estado {
+    -fx-background-color: -color-superficie;
+    -fx-border-color: -color-borde;
+    -fx-border-width: 1 0 0 0;
 }
 
 .contenido {

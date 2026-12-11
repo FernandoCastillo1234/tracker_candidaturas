@@ -2,41 +2,63 @@ package com.tracker.controller;
 
 import com.tracker.util.Navegador;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.layout.StackPane;
 
 public class MainController {
 
-    private static final String CLASE_ACTIVA = "nav-activo";
-
     @FXML
     private StackPane contenido;
     @FXML
-    private Button btnOfertas;
+    private ToggleGroup grupoSecciones;
     @FXML
-    private Button btnEmpresas;
+    private ToggleButton btnOfertas;
+    @FXML
+    private ToggleButton btnEmpresas;
+    @FXML
+    private Label lblSeccion;
 
     @FXML
     private void initialize() {
         Navegador.setContenedor(contenido);
+        grupoSecciones.selectedToggleProperty().addListener((obs, anterior, actual) -> {
+            if (actual == null) {
+                anterior.setSelected(true);
+            }
+        });
+        lblSeccion.textProperty().bind(Navegador.seccionActualProperty());
+        contenido.sceneProperty().addListener((obs, anterior, escena) -> {
+            if (escena != null) {
+                registrarAtajos();
+            }
+        });
         mostrarOfertas();
+    }
+
+    private void registrarAtajos() {
+        var atajos = contenido.getScene().getAccelerators();
+        atajos.put(new KeyCodeCombination(KeyCode.DIGIT1, KeyCombination.SHORTCUT_DOWN), this::mostrarOfertas);
+        atajos.put(new KeyCodeCombination(KeyCode.DIGIT2, KeyCombination.SHORTCUT_DOWN), this::mostrarEmpresas);
     }
 
     @FXML
     private void mostrarOfertas() {
-        marcarActivo(btnOfertas);
-        Navegador.mostrar("ofertas.fxml");
+        abrir(btnOfertas, "ofertas.fxml", "Ofertas");
     }
 
     @FXML
     private void mostrarEmpresas() {
-        marcarActivo(btnEmpresas);
-        Navegador.mostrar("empresas.fxml");
+        abrir(btnEmpresas, "empresas.fxml", "Empresas");
     }
 
-    private void marcarActivo(Button activo) {
-        btnOfertas.getStyleClass().remove(CLASE_ACTIVA);
-        btnEmpresas.getStyleClass().remove(CLASE_ACTIVA);
-        activo.getStyleClass().add(CLASE_ACTIVA);
+    private void abrir(ToggleButton boton, String vista, String seccion) {
+        boton.setSelected(true);
+        Navegador.mostrar(vista);
+        Navegador.setSeccionActual(seccion);
     }
 }

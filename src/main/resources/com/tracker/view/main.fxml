@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
@@ -11,8 +12,11 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.tracker.controller.MainController">
+    <fx:define>
+        <ToggleGroup fx:id="grupoSecciones"/>
+    </fx:define>
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="cabecera">
+        <HBox alignment="CENTER_LEFT" spacing="8.0" styleClass="cabecera">
             <padding>
                 <Insets bottom="12.0" left="24.0" right="24.0" top="12.0"/>
             </padding>
@@ -21,10 +25,12 @@
                 <Label styleClass="subtitulo-cabecera" text="Seguimiento de tu búsqueda de empleo"/>
             </VBox>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button fx:id="btnOfertas" mnemonicParsing="true" onAction="#mostrarOfertas"
-                    styleClass="boton-nav" text="_Ofertas"/>
-            <Button fx:id="btnEmpresas" mnemonicParsing="true" onAction="#mostrarEmpresas"
-                    styleClass="boton-nav" text="_Empresas"/>
+            <ToggleButton fx:id="btnOfertas" mnemonicParsing="true" onAction="#mostrarOfertas"
+                          styleClass="boton-nav" text="_Ofertas" toggleGroup="$grupoSecciones"
+                          accessibleHelp="Ctrl+1"/>
+            <ToggleButton fx:id="btnEmpresas" mnemonicParsing="true" onAction="#mostrarEmpresas"
+                          styleClass="boton-nav" text="_Empresas" toggleGroup="$grupoSecciones"
+                          accessibleHelp="Ctrl+2"/>
         </HBox>
     </top>
     <center>
@@ -32,4 +38,14 @@
             <Label styleClass="texto-secundario" text="Selecciona una sección en la cabecera"/>
         </StackPane>
     </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="barra-estado">
+            <padding>
+                <Insets bottom="6.0" left="24.0" right="24.0" top="6.0"/>
+            </padding>
+            <Label fx:id="lblSeccion" styleClass="texto-secundario"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label styleClass="texto-secundario" text="Ctrl+1-2 cambia de sección · Ctrl+N crea · Supr elimina"/>
+        </HBox>
+    </bottom>
 </BorderPane>

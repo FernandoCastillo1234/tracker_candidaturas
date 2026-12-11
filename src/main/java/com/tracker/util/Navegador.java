@@ -1,5 +1,7 @@
 package com.tracker.util;
 
+import javafx.beans.property.ReadOnlyStringProperty;
+import javafx.beans.property.ReadOnlyStringWrapper;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
@@ -17,8 +19,17 @@ public final class Navegador {
     private static final String HOJA_ESTILOS = CARPETA_VISTAS + "styles.css";
 
     private static StackPane contenedor;
+    private static final ReadOnlyStringWrapper seccionActual = new ReadOnlyStringWrapper("");
 
     private Navegador() {
+    }
+
+    public static ReadOnlyStringProperty seccionActualProperty() {
+        return seccionActual.getReadOnlyProperty();
+    }
+
+    public static void setSeccionActual(String seccion) {
+        seccionActual.set("Sección actual: " + seccion);
     }
 
     public static void setContenedor(StackPane panel) {
