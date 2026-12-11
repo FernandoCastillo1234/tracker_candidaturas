@@ -196,3 +196,28 @@
     -fx-font-weight: bold;
     -fx-font-size: 14px;
 }
+
+.pestanas-detalle .tab {
+    -fx-padding: 4 14 4 14;
+}
+
+.pestanas-detalle .tab:selected {
+    -fx-background-color: -color-superficie;
+    -fx-border-color: -color-secundario;
+    -fx-border-width: 3 0 0 0;
+}
+
+.pestanas-detalle .tab-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto;
+}
+
+.nota-fecha {
+    -fx-font-size: 11px;
+    -fx-text-fill: -color-texto-suave;
+}
+
+.nota-texto {
+    -fx-font-size: 13px;
+    -fx-text-fill: -color-texto;
+}
