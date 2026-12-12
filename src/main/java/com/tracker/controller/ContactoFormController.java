@@ -9,7 +9,6 @@ import com.tracker.service.Validaciones;
 import com.tracker.util.CamposFormulario;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
@@ -33,8 +32,6 @@ public class ContactoFormController {
     private TextField txtLinkedin;
     @FXML
     private Label lblError;
-    @FXML
-    private Button btnGuardar;
 
     private Contacto contacto;
     private boolean guardado;
@@ -47,7 +44,6 @@ public class ContactoFormController {
         CamposFormulario.limitarLongitud(txtTelefono, 30);
         CamposFormulario.limitarLongitud(txtLinkedin, 255);
         CamposFormulario.limpiarAlEditar(txtNombre, txtEmail, txtTelefono, txtLinkedin, cmbEmpresa);
-        btnGuardar.disableProperty().bind(txtNombre.textProperty().isEmpty().or(cmbEmpresa.valueProperty().isNull()));
     }
 
     public void preparar(ObservableList<Empresa> empresas, Contacto contacto, Empresa empresaPorDefecto) {
@@ -75,7 +71,14 @@ public class ContactoFormController {
     private void guardar() {
         CamposFormulario.obligatorio(txtNombre);
         CamposFormulario.obligatorio(cmbEmpresa);
+        String email = txtEmail.getText();
+        String telefono = txtTelefono.getText();
         String linkedin = txtLinkedin.getText();
+        boolean sinMedioContacto = Validaciones.estaVacio(email) && Validaciones.estaVacio(telefono);
+        CamposFormulario.marcarError(txtEmail,
+                sinMedioContacto || (!Validaciones.estaVacio(email) && !Validaciones.esEmail(email)));
+        CamposFormulario.marcarError(txtTelefono,
+                sinMedioContacto || (!Validaciones.estaVacio(telefono) && !Validaciones.esTelefono(telefono)));
         CamposFormulario.marcarError(txtLinkedin, !Validaciones.estaVacio(linkedin) && !Validaciones.esUrl(linkedin));
 
         Contacto datos = new Contacto();
