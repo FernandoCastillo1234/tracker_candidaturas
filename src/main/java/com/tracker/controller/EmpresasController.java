@@ -20,6 +20,8 @@ import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.input.MouseButton;
 
 import java.time.LocalDate;
@@ -64,6 +66,12 @@ public class EmpresasController {
 
     @FXML
     private void initialize() {
+        tablaEmpresas.sceneProperty().addListener((obs, anterior, escena) -> {
+            if (escena != null) {
+                escena.getAccelerators().put(new KeyCodeCombination(KeyCode.N, KeyCombination.SHORTCUT_DOWN),
+                        this::nuevaEmpresa);
+            }
+        });
         colNombre.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getNombre()));
         colSector.setCellValueFactory(c -> new ReadOnlyStringWrapper(Formatos.texto(c.getValue().getSector())));
         colWeb.setCellValueFactory(c -> new ReadOnlyStringWrapper(Formatos.texto(c.getValue().getWeb())));

@@ -26,6 +26,8 @@ import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCodeCombination;
+import javafx.scene.input.KeyCombination;
 import javafx.scene.input.MouseButton;
 import javafx.stage.FileChooser;
 
@@ -78,6 +80,12 @@ public class OfertasController {
 
     @FXML
     private void initialize() {
+        tablaOfertas.sceneProperty().addListener((obs, anterior, escena) -> {
+            if (escena != null) {
+                escena.getAccelerators().put(new KeyCodeCombination(KeyCode.N, KeyCombination.SHORTCUT_DOWN),
+                        this::nuevaOferta);
+            }
+        });
         colTitulo.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getTitulo()));
         colEmpresa.setCellValueFactory(c -> new ReadOnlyStringWrapper(c.getValue().getNombreEmpresa()));
         colEstado.setCellValueFactory(c -> new ReadOnlyObjectWrapper<>(c.getValue().getEstado()));
