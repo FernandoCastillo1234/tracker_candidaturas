@@ -221,3 +221,57 @@
     -fx-font-size: 13px;
     -fx-text-fill: -color-texto;
 }
+
+.indicador {
+    -fx-spacing: 4;
+    -fx-alignment: center-left;
+}
+
+.indicador-titulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: -color-texto-suave;
+}
+
+.indicador-valor {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primario;
+}
+
+.indicador-exito {
+    -fx-text-fill: -color-aceptado;
+}
+
+.chart-bar {
+    -fx-bar-fill: -color-secundario;
+}
+
+.chart-bar.barra-pendiente {
+    -fx-bar-fill: -color-pendiente;
+}
+
+.chart-bar.barra-entrevista {
+    -fx-bar-fill: -color-entrevista;
+}
+
+.chart-bar.barra-rechazado {
+    -fx-bar-fill: -color-rechazado;
+}
+
+.chart-bar.barra-aceptado {
+    -fx-bar-fill: -color-aceptado;
+}
+
+.chart-plot-background {
+    -fx-background-color: -color-superficie;
+}
+
+.axis-label {
+    -fx-text-fill: -color-texto-suave;
+}
+
+.scroll-transparente,
+.scroll-transparente > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+}
