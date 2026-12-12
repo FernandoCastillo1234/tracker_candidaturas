@@ -14,11 +14,16 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class MainApp extends Application {
 
+    private static final Logger LOG_HIBERNATE = Logger.getLogger("org.hibernate");
+
     @Override
     public void start(Stage stage) throws IOException {
+        LOG_HIBERNATE.setLevel(Level.WARNING);
         if (!conectarBaseDatos()) {
             Platform.exit();
             return;
