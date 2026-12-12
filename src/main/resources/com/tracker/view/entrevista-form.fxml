@@ -26,17 +26,17 @@
             <ColumnConstraints minWidth="100.0"/>
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
-        <Label styleClass="etiqueta-campo" text="Fecha *" GridPane.rowIndex="0"/>
+        <Label labelFor="$dpFecha" styleClass="etiqueta-campo" text="Fecha *" GridPane.rowIndex="0"/>
         <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-        <Label styleClass="etiqueta-campo" text="Tipo *" GridPane.rowIndex="1"/>
+        <Label labelFor="$cmbTipo" styleClass="etiqueta-campo" text="Tipo *" GridPane.rowIndex="1"/>
         <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Elige el tipo" GridPane.columnIndex="1"
                   GridPane.rowIndex="1"/>
 
-        <Label styleClass="etiqueta-campo" text="Resultado *" GridPane.rowIndex="2"/>
+        <Label labelFor="$cmbResultado" styleClass="etiqueta-campo" text="Resultado *" GridPane.rowIndex="2"/>
         <ComboBox fx:id="cmbResultado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
-        <Label styleClass="etiqueta-campo" text="Notas" GridPane.rowIndex="3"/>
+        <Label labelFor="$txtNotas" styleClass="etiqueta-campo" text="Notas" GridPane.rowIndex="3"/>
         <TextArea fx:id="txtNotas" prefRowCount="4" wrapText="true" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
     </GridPane>
 

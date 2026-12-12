@@ -17,11 +17,11 @@
         <Label styleClass="titulo-pantalla" text="Empresas"/>
         <Label fx:id="lblTotal" styleClass="texto-secundario"/>
         <Region HBox.hgrow="ALWAYS"/>
-        <Button fx:id="btnNueva" onAction="#nuevaEmpresa" styleClass="boton-primario" text="+ Nueva empresa"/>
+        <Button fx:id="btnNueva" onAction="#nuevaEmpresa" accessibleText="Nueva empresa (Ctrl+N)" styleClass="boton-primario" text="+ Nueva empresa"/>
     </HBox>
 
     <HBox alignment="CENTER_LEFT" spacing="10.0" styleClass="tarjeta">
-        <TextField fx:id="txtBuscar" onAction="#buscar" prefWidth="320.0"
+        <TextField fx:id="txtBuscar" accessibleText="Buscar empresas por nombre o sector" onAction="#buscar" prefWidth="320.0"
                    promptText="Buscar por nombre o sector"/>
         <Button onAction="#buscar" text="Buscar"/>
         <Button onAction="#limpiarBusqueda" text="Limpiar"/>
@@ -31,7 +31,7 @@
     </HBox>
 
     <SplitPane dividerPositions="0.6" orientation="VERTICAL" VBox.vgrow="ALWAYS">
-        <TableView fx:id="tablaEmpresas">
+        <TableView fx:id="tablaEmpresas" accessibleText="Tabla de empresas">
             <columns>
                 <TableColumn fx:id="colNombre" prefWidth="220.0" text="Nombre"/>
                 <TableColumn fx:id="colSector" prefWidth="170.0" text="Sector"/>
@@ -52,7 +52,7 @@
             </padding>
             <Label fx:id="lblOfertasEmpresa" styleClass="titulo-seccion"
                    text="Selecciona una empresa para ver sus ofertas"/>
-            <TableView fx:id="tablaOfertas" VBox.vgrow="ALWAYS">
+            <TableView fx:id="tablaOfertas" accessibleText="Ofertas de la empresa seleccionada" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colOfTitulo" prefWidth="300.0" text="Título"/>
                     <TableColumn fx:id="colOfEstado" prefWidth="130.0" text="Estado"/>

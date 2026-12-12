@@ -24,27 +24,27 @@
             <ColumnConstraints minWidth="130.0"/>
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
-        <Label styleClass="etiqueta-campo" text="Título *" GridPane.rowIndex="0"/>
+        <Label labelFor="$txtTitulo" styleClass="etiqueta-campo" text="Título *" GridPane.rowIndex="0"/>
         <TextField fx:id="txtTitulo" promptText="Ej. Desarrollador Java" GridPane.columnIndex="1"
                    GridPane.rowIndex="0"/>
 
-        <Label styleClass="etiqueta-campo" text="Empresa *" GridPane.rowIndex="1"/>
+        <Label labelFor="$cmbEmpresa" styleClass="etiqueta-campo" text="Empresa *" GridPane.rowIndex="1"/>
         <ComboBox fx:id="cmbEmpresa" maxWidth="Infinity" promptText="Elige una empresa" GridPane.columnIndex="1"
                   GridPane.rowIndex="1"/>
 
-        <Label styleClass="etiqueta-campo" text="Estado *" GridPane.rowIndex="2"/>
+        <Label labelFor="$cmbEstado" styleClass="etiqueta-campo" text="Estado *" GridPane.rowIndex="2"/>
         <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
 
-        <Label styleClass="etiqueta-campo" text="Fecha postulación *" GridPane.rowIndex="3"/>
+        <Label labelFor="$dpFecha" styleClass="etiqueta-campo" text="Fecha postulación *" GridPane.rowIndex="3"/>
         <DatePicker fx:id="dpFecha" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
 
-        <Label styleClass="etiqueta-campo" text="Salario (€/año)" GridPane.rowIndex="4"/>
+        <Label labelFor="$txtSalario" styleClass="etiqueta-campo" text="Salario (€/año)" GridPane.rowIndex="4"/>
         <TextField fx:id="txtSalario" promptText="Ej. 24000" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
 
-        <Label styleClass="etiqueta-campo" text="Enlace" GridPane.rowIndex="5"/>
+        <Label labelFor="$txtEnlace" styleClass="etiqueta-campo" text="Enlace" GridPane.rowIndex="5"/>
         <TextField fx:id="txtEnlace" promptText="https://..." GridPane.columnIndex="1" GridPane.rowIndex="5"/>
 
-        <Label styleClass="etiqueta-campo" text="Descripción" GridPane.rowIndex="6"/>
+        <Label labelFor="$txtDescripcion" styleClass="etiqueta-campo" text="Descripción" GridPane.rowIndex="6"/>
         <TextArea fx:id="txtDescripcion" prefRowCount="3" wrapText="true" GridPane.columnIndex="1"
                   GridPane.rowIndex="6"/>
     </GridPane>

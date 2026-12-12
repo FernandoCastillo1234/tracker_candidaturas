@@ -19,19 +19,19 @@
         <Label fx:id="lblTotal" styleClass="texto-secundario"/>
         <Region HBox.hgrow="ALWAYS"/>
         <Button onAction="#importarCsv" text="Importar CSV"/>
-        <Button onAction="#nuevaOferta" styleClass="boton-primario" text="+ Nueva candidatura"/>
+        <Button onAction="#nuevaOferta" accessibleText="Nueva candidatura (Ctrl+N)" styleClass="boton-primario" text="+ Nueva candidatura"/>
     </HBox>
 
     <VBox spacing="10.0" styleClass="tarjeta">
         <Label styleClass="titulo-seccion" text="Filtros"/>
         <FlowPane hgap="10.0" vgap="10.0">
-            <TextField fx:id="txtTitulo" onAction="#buscar" prefWidth="200.0" promptText="Título contiene..."/>
-            <ComboBox fx:id="cmbEmpresa" prefWidth="170.0" promptText="Empresa"/>
-            <ComboBox fx:id="cmbEstado" prefWidth="140.0" promptText="Estado"/>
-            <TextField fx:id="txtSalarioMin" onAction="#buscar" prefWidth="110.0" promptText="Salario mín."/>
-            <TextField fx:id="txtSalarioMax" onAction="#buscar" prefWidth="110.0" promptText="Salario máx."/>
-            <DatePicker fx:id="dpDesde" prefWidth="140.0" promptText="Desde"/>
-            <DatePicker fx:id="dpHasta" prefWidth="140.0" promptText="Hasta"/>
+            <TextField fx:id="txtTitulo" accessibleText="Filtrar por título" onAction="#buscar" prefWidth="200.0" promptText="Título contiene..."/>
+            <ComboBox fx:id="cmbEmpresa" prefWidth="170.0" accessibleText="Filtrar por empresa" promptText="Empresa"/>
+            <ComboBox fx:id="cmbEstado" accessibleText="Filtrar por estado" prefWidth="140.0" promptText="Estado"/>
+            <TextField fx:id="txtSalarioMin" accessibleText="Salario mínimo" onAction="#buscar" prefWidth="110.0" promptText="Salario mín."/>
+            <TextField fx:id="txtSalarioMax" accessibleText="Salario máximo" onAction="#buscar" prefWidth="110.0" promptText="Salario máx."/>
+            <DatePicker fx:id="dpDesde" accessibleText="Fecha de postulación desde" prefWidth="140.0" promptText="Desde"/>
+            <DatePicker fx:id="dpHasta" accessibleText="Fecha de postulación hasta" prefWidth="140.0" promptText="Hasta"/>
             <Button onAction="#buscar" styleClass="boton-primario" text="Buscar"/>
             <Button onAction="#limpiarFiltros" text="Limpiar"/>
         </FlowPane>
@@ -47,7 +47,7 @@
         <Button fx:id="btnEliminar" onAction="#eliminarOferta" styleClass="boton-peligro" text="Eliminar"/>
     </HBox>
 
-    <TableView fx:id="tablaOfertas" editable="true" VBox.vgrow="ALWAYS">
+    <TableView fx:id="tablaOfertas" accessibleText="Tabla de candidaturas" editable="true" VBox.vgrow="ALWAYS">
         <columns>
             <TableColumn fx:id="colTitulo" editable="false" prefWidth="260.0" text="Título"/>
             <TableColumn fx:id="colEmpresa" editable="false" prefWidth="160.0" text="Empresa"/>

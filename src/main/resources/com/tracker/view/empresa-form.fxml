@@ -23,18 +23,18 @@
             <ColumnConstraints minWidth="120.0"/>
             <ColumnConstraints hgrow="ALWAYS"/>
         </columnConstraints>
-        <Label styleClass="etiqueta-campo" text="Nombre *" GridPane.rowIndex="0"/>
+        <Label labelFor="$txtNombre" styleClass="etiqueta-campo" text="Nombre *" GridPane.rowIndex="0"/>
         <TextField fx:id="txtNombre" promptText="Ej. Indra" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
 
-        <Label styleClass="etiqueta-campo" text="Sector" GridPane.rowIndex="1"/>
+        <Label labelFor="$cmbSector" styleClass="etiqueta-campo" text="Sector" GridPane.rowIndex="1"/>
         <ComboBox fx:id="cmbSector" editable="true" maxWidth="Infinity" promptText="Elige o escribe un sector"
                   GridPane.columnIndex="1" GridPane.rowIndex="1"/>
 
-        <Label styleClass="etiqueta-campo" text="Web" GridPane.rowIndex="2"/>
+        <Label labelFor="$txtWeb" styleClass="etiqueta-campo" text="Web" GridPane.rowIndex="2"/>
         <TextField fx:id="txtWeb" promptText="https://www.empresa.com" GridPane.columnIndex="1"
                    GridPane.rowIndex="2"/>
 
-        <Label styleClass="etiqueta-campo" text="Fecha registro *" GridPane.rowIndex="3"/>
+        <Label labelFor="$dpFechaRegistro" styleClass="etiqueta-campo" text="Fecha registro *" GridPane.rowIndex="3"/>
         <DatePicker fx:id="dpFechaRegistro" maxWidth="Infinity" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
     </GridPane>
 
